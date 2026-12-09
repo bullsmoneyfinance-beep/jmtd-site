@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>H.O.O.M by Mymy</title>
-<meta name="claude:search" content="Site vitrine de H.O.O.M by Mymy (Home & Office Organiser), coaching et aide au rangement en Martinique : rangement à domicile pièce par pièce, rangement de bureaux, home staging avant une vente et conseil ciblé. Le visiteur explore un plan de maison cliquable, consulte les tarifs et prépare une demande de diagnostic par WhatsApp. Page claire aux couleurs orange et turquoise avec une étagère animée qui se range.">
+<meta name="claude:search" content="Site vitrine de H.O.O.M by Mymy (Home & Office Organiser), coaching et aide au rangement en Martinique : rangement à domicile pièce par pièce, rangement de bureaux, home staging avant une vente et conseil ciblé. Le visiteur explore un plan de maison cliquable, compare des photos avant/après avec un curseur, consulte les tarifs et prépare une demande de diagnostic par WhatsApp. Page claire aux couleurs orange et turquoise avec une étagère animée qui se range.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Coaching et aide au rangement en Martinique : rangement à domicile pièce par pièce, rangement de bureaux, home staging et conseil. Diagnostic offert.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -176,12 +176,46 @@ form .hint{grid-column:1/-1;color:var(--muted);font-size:.9rem}
 @media (max-width:860px){.contact{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
 
+
+/* défilement vivant */
+.progress{position:fixed;top:0;left:0;right:0;height:4px;z-index:30;background:var(--accent);transform:scaleX(var(--sp,0));transform-origin:0 50%}
+header{transition:box-shadow .25s}
+header.scrolled{box-shadow:0 6px 24px -12px rgba(14,42,51,.45)}
+nav a{position:relative;padding:6px 0}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s}
+nav a.on::after{transform:scaleX(1)}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:var(--rd,0s)}
+.rv.in{opacity:1;transform:none}
+#unit{transform:translateY(var(--py,0px))}
+.badge{transform:rotate(var(--br,0deg))}
+.band{background:var(--ink);color:var(--bg);overflow:hidden;padding:16px 0}
+.band-track{display:flex;gap:28px;white-space:nowrap;width:max-content;font:700 clamp(1.3rem,3vw,2rem)/1 var(--display);letter-spacing:-.01em;transform:translateX(calc(var(--sx,0) * -1px));will-change:transform}
+.band-track i{font-style:normal;color:var(--accent)}
+.steps{position:relative}
+.steps::before{content:"";position:absolute;top:0;left:0;height:6px;width:var(--fill,0%);background:var(--accent);z-index:1}
+@media (max-width:860px){.steps::before{display:none}}
+/* avant / après */
+.bas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.ba{margin:0;display:flex;flex-direction:column;gap:10px}
+.ba-view{position:relative;aspect-ratio:1168/880;border-radius:var(--r);overflow:hidden;border:2px solid var(--ink);background:var(--surface);--p:50%}
+.ba-view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ba-before{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.ba-line{position:absolute;top:0;bottom:0;left:var(--p);width:4px;margin-left:-2px;background:#fff;box-shadow:0 0 0 1px rgba(14,42,51,.35);pointer-events:none}
+.ba-line::after{content:"";position:absolute;top:50%;left:50%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:var(--accent);border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.ba-tag{position:absolute;top:10px;font:700 .72rem/1 var(--body);letter-spacing:.1em;text-transform:uppercase;padding:6px 9px;border-radius:6px;background:rgba(14,42,51,.82);color:#fff;pointer-events:none}
+.ba-tag.l{left:10px}.ba-tag.r{right:10px;background:var(--accent);color:#14262B}
+.ba-view input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;border:0;padding:0}
+.ba-view:focus-within{outline:3px solid var(--accent);outline-offset:3px}
+.ba figcaption{font-weight:600}
+@media (max-width:860px){.bas{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}#unit,.badge,.band-track{transform:none}}
 footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--muted);font-size:.92rem}
 footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-between;align-items:center}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.it,.btn{transition:none}}
 </style>
 </head>
 <body>
+<div class="progress" aria-hidden="true"></div>
 
 <header>
   <div class="wrap bar">
@@ -192,6 +226,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-bet
     <nav aria-label="Navigation principale">
       <ul>
         <li><a href="#prestations">Prestations</a></li>
+        <li><a href="#avant-apres">Avant / Après</a></li>
         <li><a href="#pieces">Pièce par pièce</a></li>
         <li><a href="#home-staging">Home staging</a></li>
         <li><a href="#tarifs">Tarifs</a></li>
@@ -231,6 +266,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-bet
     </div>
   </div>
 </section>
+
+<div class="band" aria-hidden="true"><div class="band-track"><span>Cuisine</span><i>●</i><span>Placards</span><i>●</i><span>Dressing</span><i>●</i><span>Garage</span><i>●</i><span>Bureaux</span><i>●</i><span>Papiers</span><i>●</i><span>Home staging</span><i>●</i><span>Conseil</span><i>●</i><span>Cuisine</span><i>●</i><span>Placards</span><i>●</i><span>Dressing</span><i>●</i><span>Garage</span><i>●</i><span>Bureaux</span><i>●</i><span>Papiers</span><i>●</i><span>Home staging</span><i>●</i><span>Conseil</span><i>●</i><span>Cuisine</span><i>●</i><span>Placards</span><i>●</i><span>Dressing</span><i>●</i><span>Garage</span><i>●</i><span>Bureaux</span><i>●</i><span>Papiers</span><i>●</i><span>Home staging</span><i>●</i><span>Conseil</span><i>●</i><span>Cuisine</span><i>●</i><span>Placards</span><i>●</i><span>Dressing</span><i>●</i><span>Garage</span><i>●</i><span>Bureaux</span><i>●</i><span>Papiers</span><i>●</i><span>Home staging</span><i>●</i><span>Conseil</span><i>●</i><span>Cuisine</span><i>●</i><span>Placards</span><i>●</i><span>Dressing</span><i>●</i><span>Garage</span><i>●</i><span>Bureaux</span><i>●</i><span>Papiers</span><i>●</i><span>Home staging</span><i>●</i><span>Conseil</span><i>●</i></div></div>
 
 <section id="prestations">
   <div class="wrap">
@@ -283,6 +320,46 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-bet
         </ul>
       </article>
     </div>
+  </div>
+</section>
+
+<section id="avant-apres">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Avant / Après</p>
+      <h2>La différence se voit tout de suite</h2>
+      <p class="lead">Faites glisser le curseur sur chaque photo pour comparer.</p>
+    </div>
+    <div class="bas">
+      <figure class="ba">
+        <div class="ba-view">
+          <img src="photos/cuisine-apres.jpg" width="1168" height="880" loading="lazy" alt="Cuisine et garde-manger après rangement">
+          <img class="ba-before" src="photos/cuisine-avant.jpg" width="1168" height="880" loading="lazy" alt="Cuisine et garde-manger avant rangement">
+          <span class="ba-tag l">Avant</span><span class="ba-tag r">Après</span><span class="ba-line"></span>
+          <input type="range" id="ba-cuisine" min="0" max="100" value="50" aria-label="Comparer avant et après : Cuisine et garde-manger">
+        </div>
+        <figcaption>Cuisine et garde-manger</figcaption>
+      </figure>
+      <figure class="ba">
+        <div class="ba-view">
+          <img src="photos/dressing-apres.jpg" width="1168" height="880" loading="lazy" alt="Placard de chambre après rangement">
+          <img class="ba-before" src="photos/dressing-avant.jpg" width="1168" height="880" loading="lazy" alt="Placard de chambre avant rangement">
+          <span class="ba-tag l">Avant</span><span class="ba-tag r">Après</span><span class="ba-line"></span>
+          <input type="range" id="ba-dressing" min="0" max="100" value="50" aria-label="Comparer avant et après : Placard de chambre">
+        </div>
+        <figcaption>Placard de chambre</figcaption>
+      </figure>
+      <figure class="ba">
+        <div class="ba-view">
+          <img src="photos/bureau-apres.jpg" width="1168" height="880" loading="lazy" alt="Bureau et papiers après rangement">
+          <img class="ba-before" src="photos/bureau-avant.jpg" width="1168" height="880" loading="lazy" alt="Bureau et papiers avant rangement">
+          <span class="ba-tag l">Avant</span><span class="ba-tag r">Après</span><span class="ba-line"></span>
+          <input type="range" id="ba-bureau" min="0" max="100" value="50" aria-label="Comparer avant et après : Bureau et papiers">
+        </div>
+        <figcaption>Bureau et papiers</figcaption>
+      </figure>
+    </div>
+    <p class="note">Photos d'illustration.</p>
   </div>
 </section>
 
@@ -521,6 +598,48 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-bet
   ids.forEach(function(id){document.getElementById(id).addEventListener("input",build);});
   document.getElementById("form").addEventListener("submit",function(e){e.preventDefault();});
   build();
+})();
+
+/* Défilement vivant : barre de progression, apparitions, menu actif, bandeau, avant/après */
+(function(){
+  var root=document.documentElement,calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var header=document.querySelector("header"),steps=document.querySelector(".steps");
+  var links=[].slice.call(document.querySelectorAll("nav a")),secs=links.map(function(a){return document.querySelector(a.getAttribute("href"));});
+  var views=[].slice.call(document.querySelectorAll(".ba-view"));
+  views.forEach(function(v){
+    var r=v.querySelector("input");
+    function take(){v.dataset.manual="1";v.style.setProperty("--p",r.value+"%");}
+    r.addEventListener("input",take);r.addEventListener("pointerdown",function(){v.dataset.manual="1";});
+  });
+  if(!calm&&"IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{rootMargin:"0px 0px -8% 0px"});
+    [].slice.call(document.querySelectorAll("main section:not(.hero) .head, .offer, .house > *, .stage-steps li, .steps li, .price, .ba, .duo > *, form")).forEach(function(el){
+      var i=[].indexOf.call(el.parentNode.children,el);
+      el.style.setProperty("--rd",(Math.min(i,5)*0.08)+"s");el.classList.add("rv");io.observe(el);
+    });
+  }
+  function clamp(x){return Math.max(0,Math.min(1,x));}
+  var tick=false;
+  function frame(){
+    tick=false;
+    var y=window.scrollY||root.scrollTop||0,vh=window.innerHeight,max=root.scrollHeight-vh;
+    root.style.setProperty("--sp",max>0?clamp(y/max):0);
+    header.classList.toggle("scrolled",y>8);
+    var cur=-1;secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<vh*0.4)cur=i;});
+    links.forEach(function(a,i){a.classList.toggle("on",i===cur);});
+    if(calm)return;
+    root.style.setProperty("--sx",(y*0.35).toFixed(1));
+    root.style.setProperty("--py",(-Math.min(y,700)*0.07).toFixed(1)+"px");
+    root.style.setProperty("--br",(-Math.min(y,500)*0.012).toFixed(2)+"deg");
+    if(steps){var b=steps.getBoundingClientRect();steps.style.setProperty("--fill",(clamp((vh*0.85-b.top)/(vh*0.5))*100).toFixed(1)+"%");}
+    views.forEach(function(v){
+      if(v.dataset.manual)return;
+      var b=v.getBoundingClientRect(),k=clamp((vh*0.9-b.top)/(vh*0.55)),pc=(92-k*66).toFixed(1);
+      v.style.setProperty("--p",pc+"%");v.querySelector("input").value=pc;
+    });
+  }
+  function ask(){if(!tick){tick=true;requestAnimationFrame(frame);}}
+  window.addEventListener("scroll",ask,{passive:true});window.addEventListener("resize",ask);frame();
 })();
 </script>
 </body>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>H.O.O.M by Mymy</title>
-<meta name="claude:search" content="Site vitrine de H.O.O.M by Mymy (Home & Office Organiser), coaching et aide au rangement en Martinique : rangement à domicile, rangement de bureaux, home staging avant une vente, conseil ciblé et séance visio à distance. Le visiteur compare des photos avant/après avec un curseur, choisit sa situation, consulte les tarifs et prépare une demande de diagnostic par WhatsApp. Page claire et aérée, grands titres en serif, fonds pastel jaune, rose et turquoise, accent orange.">
+<meta name="claude:search" content="Site vitrine de H.O.O.M by Mymy (Home & Office Organiser), coaching et aide au rangement en Martinique : rangement à domicile, rangement de bureaux, home staging avant une vente, conseil ciblé et séance visio à distance. Le visiteur compare des photos avant/après avec un curseur, choisit sa situation, fait un quiz de cinq questions sur son profil de rangement, consulte les tarifs et prépare une demande de diagnostic par WhatsApp. Page claire et aérée, grands titres en serif, fonds pastel jaune, rose et turquoise, accent orange.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="H.O.O.M by Mymy : coaching et aide au rangement en Martinique. Maison, bureaux, home staging, conseil. Diagnostic offert, sans engagement.">
 <meta name="color-scheme" content="light">
@@ -238,6 +238,32 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-bet
 @media (max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.btn,.offer,.dock{transition:none}.sticker{transform:rotate(-8deg)}}
 
+/* quiz */
+.quiz{background:var(--paper);border-radius:var(--r);padding:38px;box-shadow:0 30px 60px -34px rgba(28,42,46,.45);min-height:470px;display:flex;flex-direction:column;gap:22px}
+.q-top{display:flex;align-items:center;gap:14px;font:700 .76rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--teal)}
+.q-bar{flex:1;height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+.q-bar i{display:block;height:100%;width:100%;background:var(--accent);transform:scaleX(var(--q,0));transform-origin:0 50%;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.q-text{font-family:var(--serif);font-size:clamp(1.6rem,2.6vw,2.1rem);line-height:1.1}
+.q-opts{display:flex;flex-direction:column;gap:10px}
+.q-opt{display:flex;align-items:center;gap:14px;text-align:left;font:600 1rem/1.35 var(--sans);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;cursor:pointer;transition:transform .2s,border-color .2s,background .2s;animation:optin .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * .07s)}
+.q-opt b{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:400 1.15rem/1 var(--serif);background:var(--paper);border:1.5px solid var(--line);transition:background .2s,border-color .2s}
+.q-opt:hover{transform:translateX(6px);border-color:var(--ink)}
+.q-opt:hover b,.q-opt.picked b{background:var(--accent);border-color:var(--accent)}
+.q-opt.picked{border-color:var(--ink);background:var(--peach)}
+@keyframes optin{from{opacity:0;transform:translateY(16px)}}
+.q-back{align-self:flex-start;margin-top:auto;background:none;border:0;padding:8px 0;font:700 .9rem var(--sans);color:var(--muted);cursor:pointer;border-bottom:1.5px solid transparent}
+.q-back:hover{color:var(--ink);border-color:var(--ink)}
+.q-back[hidden]{display:none}
+.q-res{display:flex;flex-direction:column;gap:16px;align-items:flex-start;animation:optin .7s cubic-bezier(.2,.8,.2,1) both}
+.q-res .kicker{color:var(--teal)}
+.q-res .q-name{font-family:var(--serif);font-size:clamp(2.4rem,5vw,3.6rem);line-height:1;color:var(--accent-text);font-style:italic}
+.q-res p{color:var(--muted)}
+.q-tip{background:var(--sun);border-radius:18px;padding:18px 20px;color:var(--ink)!important}
+.q-tip b{display:block;font:700 .74rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--teal);margin-bottom:6px}
+.q-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:6px}
+@media (max-width:900px){.quiz{padding:26px 20px;min-height:0}.q-opt:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){.q-opt,.q-res{animation:none}.q-bar i{transition:none}}
+
 /* à distance */
 .remote{background:var(--ink);color:var(--bg);border-radius:40px;padding:72px 64px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:56px;align-items:center;overflow:hidden}
 .remote .kicker{color:#7FDAD4}
@@ -335,7 +361,7 @@ h1 .ln > *{display:inline-block;animation:rise 1s cubic-bezier(.2,.85,.2,1) both
         <li><a href="#avant-apres">Avant / Après</a></li>
         <li><a href="#a-distance">À distance</a></li>
         <li><a href="#tarifs">Tarifs</a></li>
-        <li><a href="#questions">Questions</a></li>
+        <li><a href="#quiz">Quiz</a></li>
       </ul>
     </nav>
     <a class="btn btn-main btn-small" href="#contact">Diagnostic offert</a>
@@ -459,6 +485,17 @@ h1 .ln > *{display:inline-block;animation:rise 1s cubic-bezier(.2,.85,.2,1) both
       <a class="btn btn-main" href="#contact">Réserver mon diagnostic offert</a>
       <span class="fine">Photos d'illustration.</span>
     </div>
+  </div>
+</section>
+
+<section id="quiz" style="padding-top:0">
+  <div class="wrap split">
+    <div class="head">
+      <p class="kicker">Quiz · 5 questions</p>
+      <h2>Quel est votre <em>profil rangement ?</em></h2>
+      <p class="lead">En deux minutes, découvrez votre façon de ranger et le conseil de Mymy pour bien démarrer.</p>
+    </div>
+    <div class="quiz" id="quiz-box" aria-live="polite"></div>
   </div>
 </section>
 
@@ -680,6 +717,7 @@ h1 .ln > *{display:inline-block;animation:rise 1s cubic-bezier(.2,.85,.2,1) both
     var a=e.target.closest&&e.target.closest("[data-need]");if(!a)return;
     var r=document.querySelector('input[name="need"][value="'+a.dataset.need+'"]');if(r)r.checked=true;
     if(a.dataset.room&&!msg.value.trim())msg.value="Pièce : "+a.dataset.room;
+    if(a.dataset.note&&!msg.value.trim())msg.value=a.dataset.note;
     build();
   });
   build();
@@ -709,7 +747,7 @@ h1 .ln > *{display:inline-block;animation:rise 1s cubic-bezier(.2,.85,.2,1) both
     });},500);
     if("IntersectionObserver" in window){
       var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{rootMargin:"0px 0px -8% 0px"});
-      [].slice.call(document.querySelectorAll("main section:not(.hero) .head, .sign, .values li, .offer, .bas .ba, .after-cta, .acc, .remote, .steps li, .prices, .voice, form")).forEach(function(el){
+      [].slice.call(document.querySelectorAll("main section:not(.hero) .head, .sign, .values li, .offer, .bas .ba, .after-cta, .acc, .quiz, .remote, .steps li, .prices, .voice, form")).forEach(function(el){
         var i=[].indexOf.call(el.parentNode.children,el);
         el.style.setProperty("--rd",(Math.min(i,4)*0.09)+"s");el.classList.add("rv");io.observe(el);
       });
@@ -850,6 +888,66 @@ h1 .ln > *{display:inline-block;animation:rise 1s cubic-bezier(.2,.85,.2,1) both
   }
   function ask(){if(!tick){tick=true;requestAnimationFrame(frameFn);}}
   window.addEventListener("scroll",ask,{passive:true});window.addEventListener("resize",ask);frameFn();
+})();
+</script>
+
+<script>
+/* Quiz : cinq questions, quatre profils de rangement */
+(function(){
+  var Q=[
+    ["Comment décririez-vous votre intérieur aujourd'hui\u00a0?",[["Globalement ordonné, je cherche à optimiser","m"],["J'ai accumulé beaucoup de choses auxquelles je tiens","c"],["C'est le chaos, je ne sais pas par où commencer","t"],["Des objets partout, chargés de souvenirs","s"]]],
+    ["Quelle est votre plus grande difficulté à ranger\u00a0?",[["Trouver le bon système d'organisation","m"],["Me séparer de choses encore « utiles »","c"],["Savoir par où commencer concrètement","t"],["Me défaire d'objets chargés de mémoire","s"]]],
+    ["Face à un objet, quelle question vous vient naturellement\u00a0?",[["« Est-il vraiment indispensable\u00a0? »","m"],["« Vais-je m'en servir un jour\u00a0? »","c"],["« Où est-ce que je le mets\u00a0? »","t"],["« Qui me l'a donné\u00a0? »","s"]]],
+    ["Quel espace est le plus problématique chez vous\u00a0?",[["Bureau, espace de travail","m"],["Placards et dressing","c"],["Toute la maison en général","t"],["Tiroirs et boîtes à souvenirs","s"]]],
+    ["Qu'est-ce qui vous motive à ranger\u00a0?",[["Avoir un espace épuré et efficace","m"],["Ne garder que ce qui compte vraiment","c"],["Retrouver la paix dans mon foyer","t"],["Honorer mes souvenirs sans encombrement","s"]]]
+  ];
+  var P={
+    m:{name:"Le Minimaliste",desc:"Vous avez le sens de l'essentiel. Votre défi n'est pas de trier, mais d'optimiser : créer des systèmes durables qui tiennent dans le temps.",tip:"Commencez par votre espace de travail et vos affaires du quotidien. Une organisation fine des zones d'usage transformera votre efficacité.",need:"Conseil sur un point précis",offer:"Un conseil précis, chez vous ou en visio"},
+    c:{name:"Le Collectionneur",desc:"Vous donnez de la valeur aux objets, et c'est une richesse. La méthode de Marie Kondo vous apprendra à distinguer ce qui mérite d'être gardé de ce qui vous alourdit.",tip:"Débutez par vos vêtements : c'est la catégorie la plus facile à trier, et ce premier succès vous donnera de l'élan pour la suite.",need:"Rangement à domicile",offer:"Le rangement à domicile, accompagné par Mymy"},
+    t:{name:"Le Tourbillon",desc:"Le désordre vous déborde et l'accumulation vous pèse. Une remise à zéro complète, guidée pas à pas, est exactement ce dont vous avez besoin.",tip:"N'essayez pas en solo. Une prise en charge complète vous fera repartir sur de bonnes bases.",need:"Rangement à domicile",offer:"Le rangement à domicile, pris en charge de A à Z"},
+    s:{name:"Le Sentimental",desc:"Vous vivez au milieu d'objets pleins d'histoire et d'affection. La méthode respecte ce lien et vous accompagne en douceur, pour que chaque objet gardé soit un choix.",tip:"Gardez les objets chargés de mémoire pour la fin. Commencez par le neutre, vêtements ou cuisine, pour vous échauffer.",need:"Rangement à domicile",offer:"Le rangement à domicile, accompagné par Mymy"}
+  };
+  var box=document.getElementById("quiz-box"),step=0,ans=[],lock=false;
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+  function top(n){
+    var d=el("div","q-top"),s=el("span",null,n<Q.length?"Question "+(n+1)+" / "+Q.length:"Votre profil"),b=el("span","q-bar"),i=el("i");
+    b.appendChild(i);d.appendChild(s);d.appendChild(b);
+    i.style.setProperty("--q",(n===0?0:(n-1)/Q.length));requestAnimationFrame(function(){requestAnimationFrame(function(){i.style.setProperty("--q",n/Q.length);});});
+    return d;
+  }
+  function ask(){
+    lock=false;box.textContent="";box.appendChild(top(step));
+    box.appendChild(el("p","q-text",Q[step][0]));
+    var list=el("div","q-opts");
+    Q[step][1].forEach(function(o,i){
+      var b=el("button","q-opt");b.type="button";b.style.setProperty("--i",i);
+      b.appendChild(el("b",null,"ABCD"[i]));b.appendChild(el("span",null,o[0]));
+      if(ans[step]===o[1])b.classList.add("picked");
+      b.addEventListener("click",function(){
+        if(lock)return;lock=true;ans[step]=o[1];b.classList.add("picked");
+        setTimeout(function(){step++;step<Q.length?ask():result();},320);
+      });
+      list.appendChild(b);
+    });
+    box.appendChild(list);
+    var back=el("button","q-back","← Question précédente");back.type="button";back.hidden=step===0;
+    back.addEventListener("click",function(){step--;ask();});box.appendChild(back);
+  }
+  function result(){
+    var n={},best=null;ans.forEach(function(a){n[a]=(n[a]||0)+1;});
+    ans.forEach(function(a){if(best===null||n[a]>n[best])best=a;});
+    var p=P[best];box.textContent="";box.appendChild(top(Q.length));
+    var r=el("div","q-res");
+    r.appendChild(el("p","kicker","Vous êtes"));r.appendChild(el("p","q-name",p.name));r.appendChild(el("p",null,p.desc));
+    var tip=el("p","q-tip");tip.appendChild(el("b",null,"Le conseil de Mymy"));tip.appendChild(document.createTextNode(p.tip));r.appendChild(tip);
+    var rec=el("p");rec.appendChild(document.createTextNode("Ce qui vous correspond : "));rec.appendChild(el("strong",null,p.offer+"."));r.appendChild(rec);
+    var act=el("div","q-actions"),a=el("a","btn btn-main","Réserver mon diagnostic offert");
+    a.href="#contact";a.dataset.need=p.need;a.dataset.note="Profil rangement : "+p.name;act.appendChild(a);
+    var again=el("button","q-back","Refaire le quiz");again.type="button";again.style.marginTop="0";
+    again.addEventListener("click",function(){step=0;ans=[];ask();});act.appendChild(again);
+    r.appendChild(act);box.appendChild(r);
+  }
+  ask();
 })();
 </script>
 </body>

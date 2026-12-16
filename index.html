@@ -224,6 +224,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-bet
   .dock .btn{flex:1;padding:13px 10px}
   .dock.off{transform:translateY(110%)}
   body{padding-bottom:74px}
+  .more{padding:10px 0 8px}
+  .hero .tel{display:none}
+  .ways a{padding:9px 0 7px}
+  .ways small{margin-top:6px}
+  .contact-panel > .head{display:contents}
+  .contact-panel .kicker,.contact-panel h2,.contact-panel .head > p{order:0}
+  .contact-panel form{order:1;margin-top:6px}
+  .contact-panel .ways{order:2}
+  .contact-panel{gap:14px}
+  footer a{display:inline-block;padding:10px 0}
 }
 @media (max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.btn,.offer,.dock{transition:none}.sticker{transform:rotate(-8deg)}}
@@ -264,12 +274,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-bet
       </div>
       <ul class="trust">
         <li>Premier rendez-vous offert</li>
-        <li>50 % de crédit d'impôt à domicile</li>
+        <li>50 % de crédit d'impôt à domicile</li>
         <li>Centre et Sud de la Martinique</li>
       </ul>
     </div>
     <div class="hero-visual">
-      <div class="sticker" aria-hidden="true"><svg class="lockup" viewBox="-12 -10 144 158" role="img" aria-label="Logo H.O.O.M, Home &amp; Office Organiser, by Mymy"><path id="arc-h" d="M-1.7 52.9A66 66 0 0 1 50.5 5" fill="none"/><text font-family="Zilla Slab,Rockwell,serif" font-weight="700" font-size="12.5" letter-spacing="2.2" fill="var(--teal)"><textPath href="#arc-h" startOffset="50%" text-anchor="middle">BY MYMY</textPath></text><g fill="none" stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round"><path d="M3 93H121" stroke-width="3"/><path d="M52 47 86 13l34 34" stroke-width="6"/><path d="M60 45v48M112 45v48" stroke-width="4"/><path d="M68 42h36v51H68zM68 59h36M68 76h36M86 42v51" stroke-width="2.2"/><path d="M8 66h44M12 66v27M48 66v27M38 66v27M38 78h10" stroke-width="2.2"/><rect x="19" y="44" width="20" height="14" rx="1.5" stroke-width="2.2"/><path d="M29 58v8M24 66h10" stroke-width="2.2"/></g><rect x="71" y="48" width="12" height="10" rx="1.5" fill="var(--teal)"/><rect x="89" y="50" width="12" height="8" rx="1.5" fill="var(--accent)"/><rect x="71" y="66" width="12" height="9" rx="1.5" fill="var(--accent)"/><rect x="89" y="64" width="12" height="11" rx="1.5" fill="var(--teal)"/><rect x="71" y="81" width="12" height="11" rx="1.5" fill="var(--teal)"/><rect x="89" y="81" width="12" height="11" rx="1.5" fill="var(--accent)"/><path transform="translate(3.5 0)" d="M44 65v-6m0 0c-3-1-4-4-4-6 3 0 4 3 4 6Zm0 0c3-1 4-4 4-6-3 0-4 3-4 6Z" fill="var(--teal)" stroke="var(--teal)" stroke-width="1.2" stroke-linejoin="round"/><g font-family="Zilla Slab,Rockwell,serif" font-weight="700" font-size="31" letter-spacing="1" text-anchor="middle"><text x="61.2" y="129.2" fill="var(--teal)" opacity=".35">H.O.O.M</text><text x="60" y="128" fill="var(--accent)">H.O.O.M</text></g><text x="60" y="143" text-anchor="middle" font-family="Figtree,Arial,sans-serif" font-weight="700" font-size="6.6" letter-spacing="1.25" fill="var(--ink)">HOME &amp; OFFICE ORGANISER</text></svg></div>
+      <div class="sticker" aria-hidden="true"><svg class="lockup" viewBox="-12 -10 144 158" role="img" aria-label="Logo H.O.O.M, Home &amp; Office Organiser, by Mymy"><path id="arc-h" d="M-1.7 52.9A66 66 0 0 1 50.5 5" fill="none"/><text font-family="Zilla Slab,Rockwell,serif" font-weight="700" font-size="12.5" letter-spacing="2.2" fill="var(--teal)"><textPath href="#arc-h" startOffset="50%" text-anchor="middle">BY MYMY</textPath></text><g fill="none" stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round"><path d="M3 93H121" stroke-width="3"/><path d="M52 47 86 13l34 34" stroke-width="6"/><path d="M60 45v48M112 45v48" stroke-width="4"/><path d="M68 42h36v51H68zM68 59h36M68 76h36M86 42v51" stroke-width="2.2"/><path d="M8 66h44M12 66v27M48 66v27M38 66v27M38 78h10" stroke-width="2.2"/><rect x="19" y="44" width="20" height="14" rx="1.5" stroke-width="2.2"/><path d="M29 58v8M24 66h10" stroke-width="2.2"/></g><rect x="71" y="48" width="12" height="10" rx="1.5" fill="var(--teal)"/><rect x="89" y="50" width="12" height="8" rx="1.5" fill="var(--accent)"/><rect x="71" y="66" width="12" height="9" rx="1.5" fill="var(--accent)"/><rect x="89" y="64" width="12" height="11" rx="1.5" fill="var(--teal)"/><rect x="71" y="81" width="12" height="11" rx="1.5" fill="var(--teal)"/><rect x="89" y="81" width="12" height="11" rx="1.5" fill="var(--accent)"/><path transform="translate(3.5 0)" d="M44 65v-6m0 0c-3-1-4-4-4-6 3 0 4 3 4 6Zm0 0c3-1 4-4 4-6-3 0-4 3-4 6Z" fill="var(--teal)" stroke="var(--teal)" stroke-width="1.2" stroke-linejoin="round"/><g font-family="Zilla Slab,Rockwell,serif" font-weight="700" font-size="31" letter-spacing="1" text-anchor="middle"><text x="61.2" y="129.2" fill="var(--teal)" opacity=".35">H.O.O.M</text><text x="60" y="128" fill="var(--accent)">H.O.O.M</text></g><text x="60" y="143" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-weight="700" font-size="6.6" letter-spacing="1.25" fill="var(--ink)">HOME &amp; OFFICE ORGANISER</text></svg></div>
       <figure class="ba">
         <div class="ba-view" id="hero-ba">
           <img src="photos/dressing-apres.jpg" width="1168" height="880" alt="Placard de chambre après rangement">
@@ -298,14 +308,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-bet
   <div class="wrap">
     <div class="head">
       <p class="kicker">Nos prestations</p>
-      <h2>Que voulez-vous <em>ranger ?</em></h2>
+      <h2>Que voulez-vous <em>ranger ?</em></h2>
     </div>
     <div class="offers">
       <article class="offer">
         <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 23 24 8l17 15M12 20v20h24V20M18 28h12M18 34h12"/></svg>
         <h3>Ma maison</h3>
         <p>Toutes les pièces, de la cuisine au garage, en passant par les placards des chambres.</p>
-        <ul><li>Tri, désencombrement, mise en ordre</li><li>50 % de crédit d'impôt</li></ul>
+        <ul><li>Tri, désencombrement, mise en ordre</li><li>50 % de crédit d'impôt</li></ul>
         <a class="more" href="#contact" data-need="Rangement à domicile">Ranger ma maison</a>
       </article>
       <article class="offer">
@@ -325,7 +335,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-bet
       <article class="offer">
         <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 9h34v22H23l-9 8v-8H7zM15 17h18M15 23h11"/></svg>
         <h3>Un conseil précis</h3>
-        <p>Un placard qui déborde, des papiers qui s'accumulent ? Nous réglons ce point ensemble.</p>
+        <p>Un placard qui déborde, des papiers qui s'accumulent ? Nous réglons ce point ensemble.</p>
         <ul><li>Une difficulté, une marche à suivre</li></ul>
         <a class="more" href="#contact" data-need="Conseil sur un point précis">Demander un conseil</a>
       </article>
@@ -361,7 +371,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-bet
       </figure>
     </div>
     <div class="after-cta">
-      <p>Envie du même résultat chez vous ?</p>
+      <p>Envie du même résultat chez vous ?</p>
       <a class="btn btn-main" href="#contact">Réserver mon diagnostic offert</a>
       <span class="fine">Photos d'illustration.</span>
     </div>
@@ -408,8 +418,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-bet
       </article>
       <article class="price star">
         <h3>Rangement à domicile</h3>
-        <p class="amount">42 € <small>/ heure</small></p>
-        <ul class="ticks"><li>Soit 21 €/h après crédit d'impôt</li><li>+ 15 € de frais de déplacement</li><li>À l'heure, sans forfait imposé</li></ul>
+        <p class="amount">42 € <small>/ heure</small></p>
+        <ul class="ticks"><li>Soit 21 €/h après crédit d'impôt</li><li>+ 15 € de frais de déplacement</li><li>À l'heure, sans forfait imposé</li></ul>
         <a class="btn btn-main btn-small" href="#contact" data-need="Rangement à domicile">Demander un devis</a>
       </article>
       <article class="price">
@@ -419,7 +429,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-bet
         <a class="btn btn-ghost btn-small" href="#contact">Demander un devis</a>
       </article>
     </div>
-    <p class="note">H.O.O.M est une activité de J'MTD, société déclarée Services à la Personne (N° SAP802877779). Le crédit d'impôt de 50 % s'applique aux prestations réalisées au domicile des particuliers. Les prestations en locaux professionnels n'y ouvrent pas droit ; pour le home staging, l'éligibilité est précisée au devis.</p>
+    <p class="note">H.O.O.M est une activité de J'MTD, société déclarée Services à la Personne (N° SAP802877779). Le crédit d'impôt de 50 % s'applique aux prestations réalisées au domicile des particuliers. Les prestations en locaux professionnels n'y ouvrent pas droit ; pour le home staging, l'éligibilité est précisée au devis.</p>
   </div>
 </section>
 
@@ -433,7 +443,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-bet
       <div class="zone">
         <p class="kicker">Zone d'intervention</p>
         <h3>Centre et Sud de la Martinique</h3>
-        <p>De Fort-de-France au Marin, autour de Rivière-Salée. Une autre commune ? Contactez-nous.</p>
+        <p>De Fort-de-France au Marin, autour de Rivière-Salée. Une autre commune ? Contactez-nous.</p>
       </div>
     </div>
   </div>
@@ -443,14 +453,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-bet
   <div class="wrap split">
     <div class="head">
       <p class="kicker">Questions fréquentes</p>
-      <h2>Vous hésitez <em>encore ?</em></h2>
+      <h2>Vous hésitez <em>encore ?</em></h2>
       <a class="more" href="https://wa.me/596696406743" target="_blank" rel="noopener">Poser ma question sur WhatsApp</a>
     </div>
     <div class="acc q">
-      <details open><summary>Le diagnostic est-il vraiment gratuit ?</summary><div class="in"><p>Oui. Le premier rendez-vous est offert et ne vous engage à rien. Vous recevez ensuite un devis gratuit.</p></div></details>
-      <details><summary>Comment fonctionne le crédit d'impôt ?</summary><div class="in"><p>Pour le rangement à votre domicile, l'État rembourse 50 % de vos dépenses via votre déclaration d'impôts, même si vous n'êtes pas imposable. Nous vous remettons une attestation fiscale chaque année.</p></div></details>
-      <details><summary>Dans quelles communes intervenez-vous ?</summary><div class="in"><p>Dans le Centre et le Sud de la Martinique : Rivière-Salée, Le Lamentin, Fort-de-France, Le Diamant, Saint-Esprit, Sainte-Luce, Trois-Îlets, Le Marin. Pour une autre commune, contactez-nous.</p></div></details>
-      <details><summary>Quand intervenez-vous ?</summary><div class="in"><p>Du lundi au vendredi, de 8 h à 18 h, aux créneaux que nous fixons ensemble.</p></div></details>
+      <details open><summary>Le diagnostic est-il vraiment gratuit ?</summary><div class="in"><p>Oui. Le premier rendez-vous est offert et ne vous engage à rien. Vous recevez ensuite un devis gratuit.</p></div></details>
+      <details><summary>Comment fonctionne le crédit d'impôt ?</summary><div class="in"><p>Pour le rangement à votre domicile, l'État rembourse 50 % de vos dépenses via votre déclaration d'impôts, même si vous n'êtes pas imposable. Nous vous remettons une attestation fiscale chaque année.</p></div></details>
+      <details><summary>Dans quelles communes intervenez-vous ?</summary><div class="in"><p>Dans le Centre et le Sud de la Martinique : Rivière-Salée, Le Lamentin, Fort-de-France, Le Diamant, Saint-Esprit, Sainte-Luce, Trois-Îlets, Le Marin. Pour une autre commune, contactez-nous.</p></div></details>
+      <details><summary>Quand intervenez-vous ?</summary><div class="in"><p>Du lundi au vendredi, de 8 h à 18 h, aux créneaux que nous fixons ensemble.</p></div></details>
     </div>
   </div>
 </section>
@@ -471,7 +481,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-bet
       </div>
       <form id="form" novalidate>
         <fieldset class="f full needs">
-          <legend>Que voulez-vous ranger ?</legend>
+          <legend>Que voulez-vous ranger ?</legend>
           <input type="radio" name="need" id="n-maison" value="Rangement à domicile" checked><label for="n-maison">Ma maison</label>
           <input type="radio" name="need" id="n-bureaux" value="Rangement de bureaux"><label for="n-bureaux">Mes bureaux</label>
           <input type="radio" name="need" id="n-vente" value="Home staging avant une vente"><label for="n-vente">Un bien à vendre</label>
@@ -498,7 +508,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-bet
 
 <footer>
   <div class="wrap">
-    <a class="foot-logo" href="#accueil" aria-label="Retour en haut de page"><svg class="lockup" viewBox="-12 -10 144 158" role="img" aria-label="Logo H.O.O.M, Home &amp; Office Organiser, by Mymy"><path id="arc-f" d="M-1.7 52.9A66 66 0 0 1 50.5 5" fill="none"/><text font-family="Zilla Slab,Rockwell,serif" font-weight="700" font-size="12.5" letter-spacing="2.2" fill="var(--teal)"><textPath href="#arc-f" startOffset="50%" text-anchor="middle">BY MYMY</textPath></text><g fill="none" stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round"><path d="M3 93H121" stroke-width="3"/><path d="M52 47 86 13l34 34" stroke-width="6"/><path d="M60 45v48M112 45v48" stroke-width="4"/><path d="M68 42h36v51H68zM68 59h36M68 76h36M86 42v51" stroke-width="2.2"/><path d="M8 66h44M12 66v27M48 66v27M38 66v27M38 78h10" stroke-width="2.2"/><rect x="19" y="44" width="20" height="14" rx="1.5" stroke-width="2.2"/><path d="M29 58v8M24 66h10" stroke-width="2.2"/></g><rect x="71" y="48" width="12" height="10" rx="1.5" fill="var(--teal)"/><rect x="89" y="50" width="12" height="8" rx="1.5" fill="var(--accent)"/><rect x="71" y="66" width="12" height="9" rx="1.5" fill="var(--accent)"/><rect x="89" y="64" width="12" height="11" rx="1.5" fill="var(--teal)"/><rect x="71" y="81" width="12" height="11" rx="1.5" fill="var(--teal)"/><rect x="89" y="81" width="12" height="11" rx="1.5" fill="var(--accent)"/><path transform="translate(3.5 0)" d="M44 65v-6m0 0c-3-1-4-4-4-6 3 0 4 3 4 6Zm0 0c3-1 4-4 4-6-3 0-4 3-4 6Z" fill="var(--teal)" stroke="var(--teal)" stroke-width="1.2" stroke-linejoin="round"/><g font-family="Zilla Slab,Rockwell,serif" font-weight="700" font-size="31" letter-spacing="1" text-anchor="middle"><text x="61.2" y="129.2" fill="var(--teal)" opacity=".35">H.O.O.M</text><text x="60" y="128" fill="var(--accent)">H.O.O.M</text></g><text x="60" y="143" text-anchor="middle" font-family="Figtree,Arial,sans-serif" font-weight="700" font-size="6.6" letter-spacing="1.25" fill="var(--ink)">HOME &amp; OFFICE ORGANISER</text></svg></a>
+    <a class="foot-logo" href="#accueil" aria-label="Retour en haut de page"><svg class="lockup" viewBox="-12 -10 144 158" role="img" aria-label="Logo H.O.O.M, Home &amp; Office Organiser, by Mymy"><path id="arc-f" d="M-1.7 52.9A66 66 0 0 1 50.5 5" fill="none"/><text font-family="Zilla Slab,Rockwell,serif" font-weight="700" font-size="12.5" letter-spacing="2.2" fill="var(--teal)"><textPath href="#arc-f" startOffset="50%" text-anchor="middle">BY MYMY</textPath></text><g fill="none" stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round"><path d="M3 93H121" stroke-width="3"/><path d="M52 47 86 13l34 34" stroke-width="6"/><path d="M60 45v48M112 45v48" stroke-width="4"/><path d="M68 42h36v51H68zM68 59h36M68 76h36M86 42v51" stroke-width="2.2"/><path d="M8 66h44M12 66v27M48 66v27M38 66v27M38 78h10" stroke-width="2.2"/><rect x="19" y="44" width="20" height="14" rx="1.5" stroke-width="2.2"/><path d="M29 58v8M24 66h10" stroke-width="2.2"/></g><rect x="71" y="48" width="12" height="10" rx="1.5" fill="var(--teal)"/><rect x="89" y="50" width="12" height="8" rx="1.5" fill="var(--accent)"/><rect x="71" y="66" width="12" height="9" rx="1.5" fill="var(--accent)"/><rect x="89" y="64" width="12" height="11" rx="1.5" fill="var(--teal)"/><rect x="71" y="81" width="12" height="11" rx="1.5" fill="var(--teal)"/><rect x="89" y="81" width="12" height="11" rx="1.5" fill="var(--accent)"/><path transform="translate(3.5 0)" d="M44 65v-6m0 0c-3-1-4-4-4-6 3 0 4 3 4 6Zm0 0c3-1 4-4 4-6-3 0-4 3-4 6Z" fill="var(--teal)" stroke="var(--teal)" stroke-width="1.2" stroke-linejoin="round"/><g font-family="Zilla Slab,Rockwell,serif" font-weight="700" font-size="31" letter-spacing="1" text-anchor="middle"><text x="61.2" y="129.2" fill="var(--teal)" opacity=".35">H.O.O.M</text><text x="60" y="128" fill="var(--accent)">H.O.O.M</text></g><text x="60" y="143" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-weight="700" font-size="6.6" letter-spacing="1.25" fill="var(--ink)">HOME &amp; OFFICE ORGANISER</text></svg></a>
     <span>© 2026 H.O.O.M by Mymy, une activité de J'MTD · Fondée par Myriam Rovela · SIRET 802 877 779 · Quartier Les Digues, 97215 Rivière-Salée</span>
     <a href="https://jmtd-site.vercel.app" target="_blank" rel="noopener">Toutes les prestations J'MTD</a>
   </div>

@@ -97,7 +97,7 @@ nav a:hover::after,nav a.on::after{transform:scaleX(1)}
 .ba-view:focus-within{outline:3px solid var(--teal);outline-offset:4px}
 .ba figcaption{font-family:var(--serif);font-size:1.45rem}
 .bas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}
-.after-cta{margin-top:54px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.after-cta{margin-top:10px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
 .after-cta p{font-family:var(--serif);font-size:1.9rem;line-height:1.1}
 .fine{font-size:.84rem;color:var(--muted)}
 
@@ -237,9 +237,69 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-bet
 }
 @media (max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.btn,.offer,.dock{transition:none}.sticker{transform:rotate(-8deg)}}
+
+/* ---------- immersion ---------- */
+.curtain{position:fixed;inset:0;z-index:100;background:linear-gradient(100deg,var(--sun),var(--rose));display:flex;align-items:center;justify-content:center;pointer-events:none;animation:lift .85s cubic-bezier(.75,0,.2,1) .85s forwards}
+.curtain svg{width:min(46vw,230px);height:auto;animation:pop .8s cubic-bezier(.2,1.5,.3,1) both}
+@keyframes lift{to{transform:translateY(-102%)}}
+@keyframes pop{from{transform:scale(.5) rotate(-12deg);opacity:0}}
+.aurora{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.aurora i{position:absolute;width:62vmax;height:62vmax;border-radius:50%;filter:blur(70px);opacity:.55;animation:drift 24s ease-in-out infinite alternate}
+.aurora i:nth-child(1){background:var(--sun);left:-22vmax;top:calc(-18vmax + var(--sp,0) * 40vh)}
+.aurora i:nth-child(2){background:var(--rose);right:-24vmax;top:calc(12vh - var(--sp,0) * 30vh);animation-delay:-8s}
+.aurora i:nth-child(3){background:var(--aqua);left:22vw;bottom:calc(-34vmax + var(--sp,0) * 30vh);animation-delay:-15s}
+@keyframes drift{to{transform:translate(9vw,7vh) scale(1.18)}}
+.spirit{background:rgba(255,255,255,.66)}
+.hero{isolation:isolate;padding-bottom:130px}
+#chaos{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+h1 .ln{display:block;overflow:hidden;padding:0 .06em .12em 0;margin-bottom:-.12em}
+h1 .ln > *{display:inline-block;animation:rise 1s cubic-bezier(.2,.85,.2,1) both;animation-delay:calc(1.35s + var(--i,0) * .14s)}
+@keyframes rise{from{transform:translateY(112%) rotate(4deg)}}
+.hero .kicker,.hero .lead,.hero .cta,.hero .trust,.hero-visual{animation:fadeup .9s ease both;animation-delay:calc(1.6s + var(--i,0) * .12s)}
+@keyframes fadeup{from{opacity:0;transform:translateY(26px)}}
+.hero-visual{perspective:1100px}
+.hero-visual .ba{transform:rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg));transition:transform .25s ease-out;transform-style:preserve-3d}
+.qw{opacity:var(--o,1);transition:opacity .25s linear}
+.offer.rv{transform:perspective(1000px) rotateX(16deg) translateY(70px)}
+.offer.in{transition:transform .28s ease-out,opacity .9s ease;transform:perspective(1000px) rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg)) translateY(var(--lift,0px))}
+.offer.in:hover{--lift:-6px}
+.offer svg{transition:transform .28s ease-out;transform:translate(var(--ix,0px),var(--iy,0px))}
+.scene{height:270vh;position:relative}
+.scene-pin{position:sticky;top:74px;height:calc(100svh - 74px);display:flex;align-items:center}
+.scene-pin .wrap{width:100%;display:flex;flex-direction:column;align-items:center;gap:20px}
+.scene-head{text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}
+.scene-head h2{font-size:clamp(1.9rem,4vw,3.1rem)}
+.frame{position:relative;width:min(100%,calc((100svh - 74px - 240px) * 1.327));aspect-ratio:1168/880;transform:scale(var(--fs,1));will-change:transform}
+.frame .ba-view{position:absolute;inset:0;aspect-ratio:auto}
+.frame .ba-view.two{opacity:var(--o2,0)}
+.frame .ba-view.off{pointer-events:none}
+.scene-cap{display:flex;justify-content:space-between;align-items:baseline;gap:16px;width:min(100%,calc((100svh - 74px - 240px) * 1.327));font-family:var(--serif);font-size:1.5rem}
+.scene-cap small{font:700 .78rem var(--sans);letter-spacing:.18em;color:var(--teal)}
+.scene-bar{width:min(100%,220px);height:3px;border-radius:2px;background:var(--line);overflow:hidden}
+.scene-bar i{display:block;height:100%;background:var(--accent);transform:scaleX(var(--pp,0));transform-origin:0 50%}
+.contact-panel{background-size:220% 220%;animation:pan 14s ease-in-out infinite alternate}
+@keyframes pan{to{background-position:100% 100%}}
+@media (max-width:900px){
+  .hero{padding-bottom:96px}
+  .scene{height:240vh}
+  .scene-pin{height:calc(100svh - 148px)}
+  .frame,.scene-cap{width:min(100%,calc((100svh - 148px - 200px) * 1.327))}
+  .scene-cap{font-size:1.25rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .curtain{display:none}
+  .aurora i,.contact-panel,h1 .ln > *,.hero .kicker,.hero .lead,.hero .cta,.hero .trust,.hero-visual{animation:none}
+  .scene{height:auto}.scene-pin{position:static;height:auto}
+  .frame{aspect-ratio:auto;width:100%;display:grid;gap:24px;transform:none}
+  .frame .ba-view{position:relative;aspect-ratio:1168/880}.frame .ba-view.two{opacity:1}
+  .scene-bar,.scene-cap small{display:none}
+  .offer.rv,.offer.in{transform:none}
+}
 </style>
 </head>
 <body>
+<div class="curtain" aria-hidden="true"><svg class="lockup" viewBox="-12 -10 144 158" role="img" aria-label="Logo H.O.O.M, Home &amp; Office Organiser, by Mymy"><path id="arc-c" d="M-1.7 52.9A66 66 0 0 1 50.5 5" fill="none"/><text font-family="Zilla Slab,Rockwell,serif" font-weight="700" font-size="12.5" letter-spacing="2.2" fill="var(--teal)"><textPath href="#arc-c" startOffset="50%" text-anchor="middle">BY MYMY</textPath></text><g fill="none" stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round"><path d="M3 93H121" stroke-width="3"/><path d="M52 47 86 13l34 34" stroke-width="6"/><path d="M60 45v48M112 45v48" stroke-width="4"/><path d="M68 42h36v51H68zM68 59h36M68 76h36M86 42v51" stroke-width="2.2"/><path d="M8 66h44M12 66v27M48 66v27M38 66v27M38 78h10" stroke-width="2.2"/><rect x="19" y="44" width="20" height="14" rx="1.5" stroke-width="2.2"/><path d="M29 58v8M24 66h10" stroke-width="2.2"/></g><rect x="71" y="48" width="12" height="10" rx="1.5" fill="var(--teal)"/><rect x="89" y="50" width="12" height="8" rx="1.5" fill="var(--accent)"/><rect x="71" y="66" width="12" height="9" rx="1.5" fill="var(--accent)"/><rect x="89" y="64" width="12" height="11" rx="1.5" fill="var(--teal)"/><rect x="71" y="81" width="12" height="11" rx="1.5" fill="var(--teal)"/><rect x="89" y="81" width="12" height="11" rx="1.5" fill="var(--accent)"/><path transform="translate(3.5 0)" d="M44 65v-6m0 0c-3-1-4-4-4-6 3 0 4 3 4 6Zm0 0c3-1 4-4 4-6-3 0-4 3-4 6Z" fill="var(--teal)" stroke="var(--teal)" stroke-width="1.2" stroke-linejoin="round"/><g font-family="Zilla Slab,Rockwell,serif" font-weight="700" font-size="31" letter-spacing="1" text-anchor="middle"><text x="61.2" y="129.2" fill="var(--teal)" opacity=".35">H.O.O.M</text><text x="60" y="128" fill="var(--accent)">H.O.O.M</text></g><text x="60" y="143" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-weight="700" font-size="6.6" letter-spacing="1.25" fill="var(--ink)">HOME &amp; OFFICE ORGANISER</text></svg></div>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="progress" aria-hidden="true"></div>
 
 <header>
@@ -263,22 +323,23 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-bet
 <main id="accueil">
 
 <section class="hero">
+  <canvas id="chaos" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="hero-text">
       <p class="kicker">Home &amp; Office Organiser · Martinique</p>
-      <h1>Chaque chose <em>à sa place.</em></h1>
-      <p class="lead">Mymy range avec vous votre maison, vos bureaux ou le bien que vous vendez. Vous retrouvez de l'espace, du temps et l'esprit léger.</p>
-      <div class="cta">
+      <h1><span class="ln"><span>Chaque chose</span></span><span class="ln" style="--i:1"><em>à sa place.</em></span></h1>
+      <p class="lead" style="--i:1">Mymy range avec vous votre maison, vos bureaux ou le bien que vous vendez. Vous retrouvez de l'espace, du temps et l'esprit léger.</p>
+      <div class="cta" style="--i:2">
         <a class="btn btn-main" href="#contact">Réserver mon diagnostic offert</a>
         <a class="tel" href="tel:0596631308">05 96 63 13 08</a>
       </div>
-      <ul class="trust">
+      <ul class="trust" style="--i:3">
         <li>Premier rendez-vous offert</li>
         <li>50 % de crédit d'impôt à domicile</li>
         <li>Centre et Sud de la Martinique</li>
       </ul>
     </div>
-    <div class="hero-visual">
+    <div class="hero-visual" style="--i:2">
       <div class="sticker" aria-hidden="true"><svg class="lockup" viewBox="-12 -10 144 158" role="img" aria-label="Logo H.O.O.M, Home &amp; Office Organiser, by Mymy"><path id="arc-h" d="M-1.7 52.9A66 66 0 0 1 50.5 5" fill="none"/><text font-family="Zilla Slab,Rockwell,serif" font-weight="700" font-size="12.5" letter-spacing="2.2" fill="var(--teal)"><textPath href="#arc-h" startOffset="50%" text-anchor="middle">BY MYMY</textPath></text><g fill="none" stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round"><path d="M3 93H121" stroke-width="3"/><path d="M52 47 86 13l34 34" stroke-width="6"/><path d="M60 45v48M112 45v48" stroke-width="4"/><path d="M68 42h36v51H68zM68 59h36M68 76h36M86 42v51" stroke-width="2.2"/><path d="M8 66h44M12 66v27M48 66v27M38 66v27M38 78h10" stroke-width="2.2"/><rect x="19" y="44" width="20" height="14" rx="1.5" stroke-width="2.2"/><path d="M29 58v8M24 66h10" stroke-width="2.2"/></g><rect x="71" y="48" width="12" height="10" rx="1.5" fill="var(--teal)"/><rect x="89" y="50" width="12" height="8" rx="1.5" fill="var(--accent)"/><rect x="71" y="66" width="12" height="9" rx="1.5" fill="var(--accent)"/><rect x="89" y="64" width="12" height="11" rx="1.5" fill="var(--teal)"/><rect x="71" y="81" width="12" height="11" rx="1.5" fill="var(--teal)"/><rect x="89" y="81" width="12" height="11" rx="1.5" fill="var(--accent)"/><path transform="translate(3.5 0)" d="M44 65v-6m0 0c-3-1-4-4-4-6 3 0 4 3 4 6Zm0 0c3-1 4-4 4-6-3 0-4 3-4 6Z" fill="var(--teal)" stroke="var(--teal)" stroke-width="1.2" stroke-linejoin="round"/><g font-family="Zilla Slab,Rockwell,serif" font-weight="700" font-size="31" letter-spacing="1" text-anchor="middle"><text x="61.2" y="129.2" fill="var(--teal)" opacity=".35">H.O.O.M</text><text x="60" y="128" fill="var(--accent)">H.O.O.M</text></g><text x="60" y="143" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-weight="700" font-size="6.6" letter-spacing="1.25" fill="var(--ink)">HOME &amp; OFFICE ORGANISER</text></svg></div>
       <figure class="ba">
         <div class="ba-view" id="hero-ba">
@@ -343,33 +404,34 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-bet
   </div>
 </section>
 
-<section id="avant-apres" style="padding-top:0">
+<section id="avant-apres" style="padding-top:40px">
+  <div class="scene" id="scene">
+    <div class="scene-pin">
+      <div class="wrap">
+        <div class="scene-head">
+          <p class="kicker">Avant / Après</p>
+          <h2>La différence se voit <em>tout de suite.</em></h2>
+        </div>
+        <div class="frame">
+          <div class="ba-view" data-cap="Cuisine et garde-manger">
+            <img src="photos/cuisine-apres.jpg" width="1168" height="880" alt="Cuisine et garde-manger après rangement">
+            <img class="ba-before" src="photos/cuisine-avant.jpg" width="1168" height="880" alt="Cuisine et garde-manger avant rangement">
+            <span class="ba-tag l">Avant</span><span class="ba-tag r">Après</span><span class="ba-line"></span>
+            <input type="range" id="ba-cuisine" min="0" max="100" value="50" aria-label="Comparer avant et après : Cuisine et garde-manger">
+          </div>
+          <div class="ba-view two off" data-cap="Bureau et papiers">
+            <img src="photos/bureau-apres.jpg" width="1168" height="880" alt="Bureau et papiers après rangement">
+            <img class="ba-before" src="photos/bureau-avant.jpg" width="1168" height="880" alt="Bureau et papiers avant rangement">
+            <span class="ba-tag l">Avant</span><span class="ba-tag r">Après</span><span class="ba-line"></span>
+            <input type="range" id="ba-bureau" min="0" max="100" value="50" aria-label="Comparer avant et après : Bureau et papiers">
+          </div>
+        </div>
+        <div class="scene-cap"><span id="scene-cap">Cuisine et garde-manger</span><small id="scene-n">01 / 02</small></div>
+        <div class="scene-bar" aria-hidden="true"><i></i></div>
+      </div>
+    </div>
+  </div>
   <div class="wrap">
-    <div class="head center">
-      <p class="kicker">Avant / Après</p>
-      <h2>La différence se voit <em>tout de suite.</em></h2>
-      <p class="lead">Faites glisser le curseur pour comparer.</p>
-    </div>
-    <div class="bas">
-      <figure class="ba">
-        <div class="ba-view">
-          <img src="photos/cuisine-apres.jpg" width="1168" height="880" loading="lazy" alt="Cuisine et garde-manger après rangement">
-          <img class="ba-before" src="photos/cuisine-avant.jpg" width="1168" height="880" loading="lazy" alt="Cuisine et garde-manger avant rangement">
-          <span class="ba-tag l">Avant</span><span class="ba-tag r">Après</span><span class="ba-line"></span>
-          <input type="range" id="ba-cuisine" min="0" max="100" value="50" aria-label="Comparer avant et après : cuisine et garde-manger">
-        </div>
-        <figcaption>Cuisine et garde-manger</figcaption>
-      </figure>
-      <figure class="ba">
-        <div class="ba-view">
-          <img src="photos/bureau-apres.jpg" width="1168" height="880" loading="lazy" alt="Bureau et papiers après rangement">
-          <img class="ba-before" src="photos/bureau-avant.jpg" width="1168" height="880" loading="lazy" alt="Bureau et papiers avant rangement">
-          <span class="ba-tag l">Avant</span><span class="ba-tag r">Après</span><span class="ba-line"></span>
-          <input type="range" id="ba-bureau" min="0" max="100" value="50" aria-label="Comparer avant et après : bureau et papiers">
-        </div>
-        <figcaption>Bureau et papiers</figcaption>
-      </figure>
-    </div>
     <div class="after-cta">
       <p>Envie du même résultat chez vous ?</p>
       <a class="btn btn-main" href="#contact">Réserver mon diagnostic offert</a>
@@ -589,7 +651,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-bet
     });},500);
     if("IntersectionObserver" in window){
       var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{rootMargin:"0px 0px -8% 0px"});
-      [].slice.call(document.querySelectorAll("main section:not(.hero) .head, .quote, .sign, .values li, .offer, .bas .ba, .after-cta, .acc, .steps li, .prices, .voice, form")).forEach(function(el){
+      [].slice.call(document.querySelectorAll("main section:not(.hero) .head, .sign, .values li, .offer, .bas .ba, .after-cta, .acc, .steps li, .prices, .voice, form")).forEach(function(el){
         var i=[].indexOf.call(el.parentNode.children,el);
         el.style.setProperty("--rd",(Math.min(i,4)*0.09)+"s");el.classList.add("rv");io.observe(el);
       });
@@ -607,13 +669,127 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-bet
     if(calm)return;
     root.style.setProperty("--br",(-8+Math.min(y,600)*0.03).toFixed(2)+"deg");
     views.forEach(function(v){
-      if(v===hero||v.dataset.manual)return;
+      if(v===hero||v.dataset.manual||v.parentNode.className==="frame")return;
       var b=v.getBoundingClientRect(),k=clamp((vh*0.9-b.top)/(vh*0.55));
       setP(v,(90-k*55).toFixed(1));
     });
   }
   function ask(){if(!tick){tick=true;requestAnimationFrame(frame);}}
   window.addEventListener("scroll",ask,{passive:true});window.addEventListener("resize",ask);frame();
+})();
+</script>
+
+<script>
+/* Immersion : objets qui se rangent dans le héro, scène avant/après épinglée, citation mot à mot, relief des cartes */
+(function(){
+  var root=document.documentElement,calm=matchMedia("(prefers-reduced-motion: reduce)").matches,fine=matchMedia("(hover: hover) and (pointer: fine)").matches;
+  function clamp(x){return Math.max(0,Math.min(1,x));}
+
+  /* 1. Héro : des objets flottent en désordre et se rangent sur une étagère quand on descend */
+  var hero=document.querySelector(".hero"),cv=document.getElementById("chaos"),ctx=cv.getContext("2d");
+  var W=0,H=0,items=[],mx=-9999,my=-9999,s=calm?1:0,shelf={},seen=true,raf=0;
+  var cols=["#FFD070","#F5A6D6","#86D6D0","#FFB98A","#1FA9B0","#F58B3C"];
+  function build(){
+    var dpr=Math.min(2,window.devicePixelRatio||1);W=hero.clientWidth;H=hero.clientHeight;
+    cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+    var k=W<700?.78:1,left=Math.max(24,(W-1112)/2),right=W-left,y=H-(W<700?22:36),x=left,seed=7,list=[];
+    function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647;}
+    while(true){
+      var r=rnd(),w,h,type;
+      if(r<.6){type=0;w=(12+rnd()*8)*k;h=(34+rnd()*34)*k;}else if(r<.82){type=1;w=46*k;h=32*k;}else{type=2;w=24*k;h=38*k;}
+      if(x+w>right)break;
+      list.push({type:type,w:w,h:h,tx:x+w/2,ty:y-h/2,fx:rnd()*W,fy:rnd()*(H-40),vx:(rnd()-.5)*.5,vy:(rnd()-.5)*.5,rot:(rnd()-.5)*5,spin:(rnd()-.5)*.008});
+      x+=w+7*k;
+    }
+    list.forEach(function(o,i){o.c=cols[Math.min(cols.length-1,Math.floor(i/list.length*cols.length))];});
+    items=list;shelf={x:left-12,w:x-left+17,y:y};
+  }
+  function box(x,y,w,h,r){ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h);ctx.fill();}
+  function draw(){
+    raf=0;
+    var target=calm?1:clamp((window.scrollY||0)/(H*.42));s+=(target-s)*.1;
+    var e=s*s*(3-2*s);
+    ctx.clearRect(0,0,W,H);
+    ctx.globalAlpha=e;ctx.fillStyle="#1C2A2E";box(shelf.x,shelf.y,shelf.w,4,2);
+    for(var i=0;i<items.length;i++){
+      var o=items[i];
+      if(!calm){
+        o.fx+=o.vx;o.fy+=o.vy;o.rot+=o.spin;
+        if(o.fx<0||o.fx>W)o.vx*=-1;if(o.fy<0||o.fy>H-40)o.vy*=-1;
+        var dx=o.fx-mx,dy=o.fy-my,d=Math.sqrt(dx*dx+dy*dy);
+        if(d<150&&d>0){var f=(150-d)*.05;o.fx+=dx/d*f;o.fy+=dy/d*f;o.rot+=f*.01;}
+      }
+      var px=o.fx+(o.tx-o.fx)*e,py=o.fy+(o.ty-o.fy)*e;
+      ctx.save();ctx.translate(px,py);ctx.rotate(o.rot*(1-e));
+      ctx.globalAlpha=.5+.5*e;ctx.fillStyle=o.c;
+      box(-o.w/2,-o.h/2,o.w,o.h,o.type===2?8:3);
+      if(o.type===1){ctx.fillStyle="rgba(255,255,255,.9)";box(-o.w*.28,-o.h*.12,o.w*.56,6,2);}
+      ctx.restore();
+    }
+    ctx.globalAlpha=1;
+    if(seen&&!calm)raf=requestAnimationFrame(draw);
+  }
+  build();draw();
+  window.addEventListener("resize",function(){build();if(!raf)draw();});
+  if("IntersectionObserver" in window)new IntersectionObserver(function(en){seen=en[0].isIntersecting;if(seen&&!raf&&!calm)raf=requestAnimationFrame(draw);}).observe(hero);
+  hero.addEventListener("pointermove",function(ev){var b=hero.getBoundingClientRect();mx=ev.clientX-b.left;my=ev.clientY-b.top;});
+  hero.addEventListener("pointerleave",function(){mx=my=-9999;});
+
+  /* 2. Citation : les mots s'allument un à un */
+  var quote=document.querySelector(".quote"),words=[];
+  (function split(node){
+    [].slice.call(node.childNodes).forEach(function(n){
+      if(n.nodeType===3){
+        var frag=document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(function(w){
+          if(!w.trim()){frag.appendChild(document.createTextNode(w));return;}
+          var sp=document.createElement("span");sp.className="qw";sp.textContent=w;frag.appendChild(sp);words.push(sp);
+        });
+        node.replaceChild(frag,n);
+      }else split(n);
+    });
+  })(quote);
+
+  /* 3. Scène avant/après épinglée : le défilement range la pièce, puis passe à la suivante */
+  var scene=document.getElementById("scene"),frame=scene.querySelector(".frame"),v1=frame.children[0],v2=frame.children[1];
+  var cap=document.getElementById("scene-cap"),num=document.getElementById("scene-n");
+  function setP(v,p){v.style.setProperty("--p",p+"%");v.querySelector("input").value=p;}
+
+  /* 4. Relief : cartes et photo du héro suivent le pointeur */
+  if(fine&&!calm){
+    [].slice.call(document.querySelectorAll(".offer")).forEach(function(c){
+      c.addEventListener("pointermove",function(ev){
+        var b=c.getBoundingClientRect(),x=(ev.clientX-b.left)/b.width-.5,y=(ev.clientY-b.top)/b.height-.5;
+        c.style.setProperty("--ty",(x*9).toFixed(2)+"deg");c.style.setProperty("--tx",(-y*9).toFixed(2)+"deg");
+        c.style.setProperty("--ix",(x*14).toFixed(1)+"px");c.style.setProperty("--iy",(y*14).toFixed(1)+"px");
+      });
+      c.addEventListener("pointerleave",function(){["--tx","--ty","--ix","--iy"].forEach(function(k){c.style.removeProperty(k);});});
+    });
+    var hv=document.querySelector(".hero-visual");
+    hero.addEventListener("pointermove",function(ev){
+      var x=ev.clientX/window.innerWidth-.5,y=ev.clientY/window.innerHeight-.5;
+      hv.style.setProperty("--ty",(x*7).toFixed(2)+"deg");hv.style.setProperty("--tx",(-y*6).toFixed(2)+"deg");
+    });
+    hero.addEventListener("pointerleave",function(){hv.style.removeProperty("--tx");hv.style.removeProperty("--ty");});
+  }
+
+  var tick=false;
+  function frameFn(){
+    tick=false;if(calm)return;
+    var vh=window.innerHeight;
+    var q=quote.getBoundingClientRect(),qp=clamp((vh*.82-q.top)/(vh*.5))*(words.length+1);
+    words.forEach(function(w,i){w.style.setProperty("--o",(.14+.86*clamp(qp-i)).toFixed(2));});
+    var b=scene.getBoundingClientRect(),p=clamp((74-b.top)/(b.height-vh+74));
+    frame.style.setProperty("--fs",(.82+.18*clamp((vh-b.top)/(vh*.9))).toFixed(3));
+    if(!v1.dataset.manual)setP(v1,(92-clamp((p-.04)/.38)*84).toFixed(1));
+    var o2=clamp((p-.46)/.1);frame.style.setProperty("--o2",o2.toFixed(2));
+    v2.classList.toggle("off",o2<.5);
+    if(!v2.dataset.manual)setP(v2,(92-clamp((p-.58)/.36)*84).toFixed(1));
+    var second=o2>=.5;cap.textContent=(second?v2:v1).dataset.cap;num.textContent=second?"02 / 02":"01 / 02";
+    scene.style.setProperty("--pp",p.toFixed(3));
+  }
+  function ask(){if(!tick){tick=true;requestAnimationFrame(frameFn);}}
+  window.addEventListener("scroll",ask,{passive:true});window.addEventListener("resize",ask);frameFn();
 })();
 </script>
 </body>

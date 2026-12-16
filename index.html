@@ -188,9 +188,14 @@ nav a.on::after{transform:scaleX(1)}
 .rv.in{opacity:1;transform:none}
 #unit{transform:translateY(var(--py,0px))}
 .badge{transform:rotate(var(--br,0deg))}
-.band{background:var(--ink);color:var(--bg);overflow:hidden;padding:16px 0}
-.band-track{display:flex;gap:28px;white-space:nowrap;width:max-content;font:700 clamp(1.3rem,3vw,2rem)/1 var(--display);letter-spacing:-.01em;transform:translateX(calc(var(--sx,0) * -1px));will-change:transform}
-.band-track i{font-style:normal;color:var(--accent)}
+.labels{padding:26px 0 6px;border-top:1px solid var(--line)}
+.labels .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 12px;--m:0}
+.labels b{font:700 1.05rem/1 var(--display);margin-right:6px}
+.lab{--k:var(--m,0);display:inline-flex;align-items:center;gap:9px;text-decoration:none;font:700 1.02rem/1 var(--display);padding:11px 16px 11px 12px;border-radius:8px;border:2px solid var(--ink);background:var(--surface);color:var(--ink);transform:translate(calc(var(--x) * var(--k)),calc(var(--y) * var(--k))) rotate(calc(var(--a) * var(--k)));transition:background .15s,color .15s;will-change:transform}
+.lab::before{content:"";width:9px;height:9px;border-radius:50%;border:2px solid currentColor;flex:none}
+.lab.t{background:var(--teal);border-color:var(--teal);color:var(--surface)}
+.lab.o{background:var(--accent);border-color:var(--accent);color:#14262B}
+.lab:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .steps{position:relative}
 .steps::before{content:"";position:absolute;top:0;left:0;height:6px;width:var(--fill,0%);background:var(--accent);z-index:1}
 @media (max-width:860px){.steps::before{display:none}}
@@ -208,7 +213,7 @@ nav a.on::after{transform:scaleX(1)}
 .ba-view:focus-within{outline:3px solid var(--accent);outline-offset:3px}
 .ba figcaption{font-weight:600}
 @media (max-width:860px){.bas{grid-template-columns:minmax(0,1fr)}}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}#unit,.badge,.band-track{transform:none}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}#unit,.badge,.lab{transform:none}}
 
 /* conversion : parcours court, un appel à l'action par écran */
 .badge{width:132px;height:132px;padding:15px 14px 11px}
@@ -312,7 +317,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-bet
   </div>
 </section>
 
-<div class="band" aria-hidden="true"><div class="band-track"><span>Cuisine</span><i>●</i><span>Placards</span><i>●</i><span>Dressing</span><i>●</i><span>Garage</span><i>●</i><span>Bureaux</span><i>●</i><span>Papiers</span><i>●</i><span>Home staging</span><i>●</i><span>Conseil</span><i>●</i><span>Cuisine</span><i>●</i><span>Placards</span><i>●</i><span>Dressing</span><i>●</i><span>Garage</span><i>●</i><span>Bureaux</span><i>●</i><span>Papiers</span><i>●</i><span>Home staging</span><i>●</i><span>Conseil</span><i>●</i><span>Cuisine</span><i>●</i><span>Placards</span><i>●</i><span>Dressing</span><i>●</i><span>Garage</span><i>●</i><span>Bureaux</span><i>●</i><span>Papiers</span><i>●</i><span>Home staging</span><i>●</i><span>Conseil</span><i>●</i><span>Cuisine</span><i>●</i><span>Placards</span><i>●</i><span>Dressing</span><i>●</i><span>Garage</span><i>●</i><span>Bureaux</span><i>●</i><span>Papiers</span><i>●</i><span>Home staging</span><i>●</i><span>Conseil</span><i>●</i><span>Cuisine</span><i>●</i><span>Placards</span><i>●</i><span>Dressing</span><i>●</i><span>Garage</span><i>●</i><span>Bureaux</span><i>●</i><span>Papiers</span><i>●</i><span>Home staging</span><i>●</i><span>Conseil</span><i>●</i></div></div>
+<div class="labels" id="labels"><div class="wrap"><b>Je veux ranger :</b><a class="lab " href="#contact" data-need="Rangement à domicile" style="--x:-14px;--y:10px;--a:-9deg">Cuisine</a><a class="lab t" href="#contact" data-need="Rangement à domicile" style="--x:8px;--y:-12px;--a:7deg">Placards</a><a class="lab " href="#contact" data-need="Rangement à domicile" style="--x:-6px;--y:14px;--a:-5deg">Dressing</a><a class="lab o" href="#contact" data-need="Rangement à domicile" style="--x:12px;--y:6px;--a:11deg">Garage</a><a class="lab " href="#contact" data-need="Rangement de bureaux" style="--x:-10px;--y:-10px;--a:-8deg">Bureaux</a><a class="lab t" href="#contact" data-need="Rangement de bureaux" style="--x:6px;--y:12px;--a:6deg">Papiers</a><a class="lab o" href="#contact" data-need="Home staging avant une vente" style="--x:-8px;--y:-6px;--a:-10deg">Home staging</a><a class="lab " href="#contact" data-need="Conseil sur un point précis" style="--x:10px;--y:10px;--a:8deg">Conseil</a></div></div>
 
 <section id="avant-apres">
   <div class="wrap">
@@ -665,12 +670,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-bet
   if("IntersectionObserver" in window)new IntersectionObserver(function(e){dock.classList.toggle("off",e[0].isIntersecting);}).observe(c);
 })();
 
-/* Défilement vivant : barre de progression, apparitions, menu actif, bandeau, avant/après */
+/* Défilement vivant : barre de progression, apparitions, menu actif, étiquettes, avant/après */
 (function(){
   var root=document.documentElement,calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
   var header=document.querySelector("header"),steps=document.querySelector(".steps");
   var links=[].slice.call(document.querySelectorAll("nav a")),secs=links.map(function(a){return document.querySelector(a.getAttribute("href"));});
   var views=[].slice.call(document.querySelectorAll(".ba-view"));
+  var labels=document.querySelector("#labels .wrap");
   views.forEach(function(v){
     var r=v.querySelector("input");
     function take(){v.dataset.manual="1";v.style.setProperty("--p",r.value+"%");}
@@ -693,7 +699,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-bet
     var cur=-1;secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<vh*0.4)cur=i;});
     links.forEach(function(a,i){a.classList.toggle("on",i===cur);});
     if(calm)return;
-    root.style.setProperty("--sx",(y*0.35).toFixed(1));
+    if(labels){var lb=labels.getBoundingClientRect();labels.style.setProperty("--m",clamp((lb.top-vh*0.5)/(vh*0.35)).toFixed(3));}
     root.style.setProperty("--py",(-Math.min(y,700)*0.07).toFixed(1)+"px");
     root.style.setProperty("--br",(-Math.min(y,500)*0.012).toFixed(2)+"deg");
     if(steps){var b=steps.getBoundingClientRect();steps.style.setProperty("--fill",(clamp((vh*0.85-b.top)/(vh*0.5))*100).toFixed(1)+"%");}

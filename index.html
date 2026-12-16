@@ -3,266 +3,230 @@
 <head>
 <meta charset="utf-8">
 <title>H.O.O.M by Mymy</title>
-<meta name="claude:search" content="Site vitrine de H.O.O.M by Mymy (Home & Office Organiser), coaching et aide au rangement en Martinique : rangement à domicile pièce par pièce, rangement de bureaux, home staging avant une vente et conseil ciblé. Le visiteur choisit sa situation, explore un plan de maison cliquable, compare des photos avant/après avec un curseur, consulte les tarifs et prépare une demande de diagnostic par WhatsApp. Page claire aux couleurs orange et turquoise avec une étagère animée qui se range.">
+<meta name="claude:search" content="Site vitrine de H.O.O.M by Mymy (Home & Office Organiser), coaching et aide au rangement en Martinique : rangement à domicile, rangement de bureaux, home staging avant une vente et conseil ciblé. Le visiteur compare des photos avant/après avec un curseur, choisit sa situation, consulte les tarifs et prépare une demande de diagnostic par WhatsApp. Page claire et aérée, grands titres en serif, fonds pastel jaune, rose et turquoise, accent orange.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Coaching et aide au rangement en Martinique : rangement à domicile pièce par pièce, rangement de bureaux, home staging et conseil. Diagnostic offert.">
+<meta name="description" content="H.O.O.M by Mymy : coaching et aide au rangement en Martinique. Maison, bureaux, home staging, conseil. Diagnostic offert, sans engagement.">
+<meta name="color-scheme" content="light">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Zilla+Slab:wght@700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=Zilla+Slab:wght@700&display=swap" rel="stylesheet">
 <style>
-/* Idée de mise en page : tout s'aligne sur une trame d'étagère — filets horizontaux, cases nettes,
-   chaque chose à sa place. L'orange du logo H.O.O.M sert d'accent, le turquoise structure, le dégradé jaune-rose du logo habille le héro. */
+/* Parti pris : le calme d'un intérieur rangé. Beaucoup de blanc, de grands titres en serif fin,
+   les pastels du logo (jaune, rose, turquoise) en aplats doux, l'orange réservé à l'action.
+   Un seul univers clair, assumé : pas de thème sombre. */
 :root{
-  --bg:#F3F9F8; --surface:#FFFFFF; --ink:#0E2A33; --muted:#4D666C; --line:#D3E4E2;
-  --teal:#0A7F86; --teal-soft:#DDF1EF; --accent:#F58B3C; --accent-soft:#FDE6D3; --accent-text:#AE4A0B; --sun:#E58CC6;
-  --on-accent:#14262B; --g1:#FFF2CC; --g2:#FBD5F1;
-  --display:"Bricolage Grotesque","Trebuchet MS",Arial,sans-serif;
+  color-scheme:light;
+  --bg:#FFFCF9; --paper:#FFFFFF; --ink:#1C2A2E; --muted:#5A696D; --line:#EAE4DD;
+  --teal:#0A8188; --accent:#F58B3C; --accent-text:#B4500F;
+  --sun:#FFF0C4; --rose:#FBDAF0; --aqua:#D9F2F0; --peach:#FFE4D0;
+  --serif:"Instrument Serif","Cormorant Garamond",Georgia,serif;
+  --sans:"Manrope","Segoe UI",Helvetica,Arial,sans-serif;
   --slab:"Zilla Slab",Rockwell,Georgia,serif;
-  --body:"Figtree","Segoe UI",Helvetica,Arial,sans-serif;
-  --wrap:1120px; --r:14px;
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    color-scheme:dark;
-    --bg:#0A181D; --surface:#11252C; --ink:#EAF4F3; --muted:#9FB7BB; --line:#244049;
-    --teal:#45CFC8; --teal-soft:#133A3D; --accent:#FF9D5C; --accent-soft:#3A2414; --accent-text:#FFAE78; --sun:#F0A2D4;
-    --on-accent:#0A181D; --g1:#2A2412; --g2:#301A31;
-  }
-}
-:root[data-theme="dark"]{
-  color-scheme:dark;
-  --bg:#0A181D; --surface:#11252C; --ink:#EAF4F3; --muted:#9FB7BB; --line:#244049;
-  --teal:#45CFC8; --teal-soft:#133A3D; --accent:#FF9D5C; --accent-soft:#3A2414; --accent-text:#FFAE78; --sun:#F0A2D4;
-  --on-accent:#0A181D; --g1:#2A2412; --g2:#301A31;
+  --wrap:1160px; --r:28px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
 img{max-width:100%}
 a{color:inherit}
-h1,h2,h3{font-family:var(--display);line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.02em}
-h1{font-size:clamp(2.4rem,6.2vw,4.5rem);font-weight:800}
-h2{font-size:clamp(1.8rem,3.8vw,2.8rem);font-weight:700}
-h3{font-size:1.3rem;font-weight:700;letter-spacing:-.01em}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.02;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(3.1rem,8vw,6.4rem)}
+h2{font-size:clamp(2.3rem,5vw,3.9rem)}
+h3{font-size:1.7rem;line-height:1.1}
+h1 em,h2 em{color:var(--accent-text)}
 p{margin:0}
-ul{margin:0;padding:0;list-style:none}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
-.wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
-.eyebrow{font-weight:700;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
-.lead{font-size:1.15rem;color:var(--muted);max-width:60ch}
-section{padding:72px 0;border-top:1px solid var(--line)}
-.head{display:flex;flex-direction:column;gap:14px;margin-bottom:36px}
+ul,ol{margin:0;padding:0;list-style:none}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:8px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.kicker{font-weight:700;font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;color:var(--teal)}
+.lead{font-size:1.14rem;color:var(--muted);max-width:54ch}
+section{padding:110px 0}
+.head{display:flex;flex-direction:column;gap:18px;margin-bottom:54px;align-items:flex-start}
+.head.center{align-items:center;text-align:center}
 
-/* boutons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 1rem var(--body);padding:13px 22px;border-radius:999px;border:2px solid transparent;text-decoration:none;cursor:pointer;transition:transform .15s,background .15s}
-.btn:hover{transform:translateY(-2px)}
-.btn-main{background:var(--accent);color:var(--on-accent)}
-.btn-line{border-color:var(--ink);color:var(--ink);background:transparent}
-.btn-small{padding:9px 16px;font-size:.92rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:700 1rem var(--sans);padding:16px 28px;border-radius:999px;border:1.5px solid transparent;text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+.btn-main{background:var(--accent);color:var(--ink);box-shadow:0 10px 26px -12px rgba(245,139,60,.9)}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 16px 30px -12px rgba(245,139,60,.95)}
+.btn-ghost{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn-ghost:hover{background:var(--ink);color:var(--bg)}
+.btn-small{padding:11px 20px;font-size:.92rem}
+.more{display:inline-flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;border-bottom:1.5px solid var(--ink);padding-bottom:3px;align-self:flex-start}
+.more::after{content:"→";transition:transform .2s}
+.more:hover::after{transform:translateX(5px)}
 
-/* en-tête */
-header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
-.bar{display:flex;align-items:center;gap:20px;min-height:68px}
+.progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:40;background:var(--accent);transform:scaleX(var(--sp,0));transform-origin:0 50%}
+header{position:sticky;top:0;z-index:30;background:rgba(255,252,249,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+header.scrolled{border-color:var(--line)}
+.bar{display:flex;align-items:center;gap:26px;min-height:74px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
-.mark{height:46px;width:auto;flex:none}
+.mark{height:44px;width:auto;flex:none}
 .brand-name{display:flex;flex-direction:column;line-height:1}
-.brand-name b{font:700 1.5rem/1 var(--slab);letter-spacing:.04em;color:var(--accent-text)}
-.brand-name small{font:700 .66rem/1.5 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--teal)}
-.lockup{display:block;width:100%;height:auto;max-height:100%}
-.badge{width:220px;height:220px;border-radius:50%;background:var(--surface);display:flex;align-items:center;justify-content:center;padding:26px 24px 20px}
-.foot-logo{width:170px;flex:none}
-@media (max-width:520px){.badge{width:180px;height:180px;padding:22px 20px 16px}}
-nav ul{display:flex;gap:22px}
-nav a{text-decoration:none;font-weight:500;font-size:.96rem}
-nav a:hover{color:var(--accent-text)}
-@media (max-width:860px){nav{display:none}}
+.brand-name b{font:700 1.45rem/1 var(--slab);letter-spacing:.04em;color:var(--accent-text)}
+.brand-name small{font:700 .62rem/1.6 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--teal)}
+nav ul{display:flex;gap:30px}
+nav a{text-decoration:none;font-weight:600;font-size:.94rem;position:relative;padding:6px 0}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s}
+nav a:hover::after,nav a.on::after{transform:scaleX(1)}
 
 /* héro */
-.hero{border-top:0;padding:56px 0 72px;background:linear-gradient(100deg,var(--g1),var(--g2))}
-.hero .lead{color:var(--ink)}
-.hero .facts li{background:var(--surface)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
-.hero-text{display:flex;flex-direction:column;gap:22px;align-items:flex-start}
-h1 em{font-style:normal;color:var(--accent-text)}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-.facts{display:flex;flex-wrap:wrap;gap:8px 10px}
-.facts li{font-size:.9rem;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--teal-soft);color:var(--teal)}
-.unit{background:var(--surface);border:2px solid var(--ink);border-radius:var(--r);padding:18px 18px 0;display:flex;flex-direction:column}
-.shelf{height:112px;display:flex;align-items:flex-end;gap:6px;border-bottom:6px solid var(--ink);padding:0 6px}
-.shelf:last-of-type{border-bottom-width:6px}
-.it{flex:0 1 auto;min-width:0;border-radius:3px;transition:transform .9s cubic-bezier(.2,.9,.25,1.15);transition-delay:var(--d,0s);transform-origin:50% 100%}
-.unit.messy .it{transform:translate(var(--x),var(--y)) rotate(var(--a))}
-.it.jar{border-radius:9px 9px 5px 5px}
-.it.box{border-radius:5px;position:relative}
-.it.box::after{content:"";position:absolute;left:22%;right:22%;top:38%;height:9px;border-radius:2px;background:var(--surface)}
-.c-teal{background:var(--teal)} .c-mag{background:var(--accent)} .c-ink{background:var(--ink)} .c-sun{background:var(--sun)}
-.unit-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 4px}
-.unit-foot span{font-size:.92rem;color:var(--muted)}
-@media (max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero{padding-top:36px}}
+.hero{padding:56px 0 100px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto -10%;height:120%;z-index:-1;background:radial-gradient(42% 55% at 12% 30%,var(--sun),transparent 70%),radial-gradient(45% 60% at 88% 35%,var(--rose),transparent 70%),radial-gradient(35% 40% at 55% 95%,var(--aqua),transparent 70%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:64px;align-items:center}
+.hero-text{display:flex;flex-direction:column;gap:26px;align-items:flex-start}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px}
+.tel{font-weight:700;text-decoration:none;border-bottom:1.5px solid var(--ink);padding-bottom:2px}
+.trust{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:.92rem;font-weight:600;color:var(--muted)}
+.trust li{display:flex;align-items:center;gap:8px}
+.trust li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--teal)}
+.hero-visual{position:relative}
+.sticker{position:absolute;z-index:3;left:-46px;top:-46px;width:164px;height:164px;border-radius:50%;background:var(--paper);box-shadow:0 18px 40px -18px rgba(28,42,46,.45);display:flex;align-items:center;justify-content:center;padding:20px 18px 14px;transform:rotate(var(--br,-8deg))}
+.lockup{display:block;width:100%;height:auto;max-height:100%}
 
-/* prestations */
-.offers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border:2px solid var(--ink);border-radius:var(--r);overflow:hidden;background:var(--surface)}
-.offer{padding:28px;display:flex;flex-direction:column;gap:14px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
-.offer:nth-child(2n){border-right:0}
-.offer:nth-last-child(-n+2){border-bottom:0}
-.tag{align-self:flex-start;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:6px;background:var(--accent-soft);color:var(--accent-text)}
-.offer p{color:var(--muted)}
-.ticks{display:flex;flex-direction:column;gap:7px}
-.ticks li{padding-left:26px;position:relative}
-.ticks li::before{content:"";position:absolute;left:2px;top:.5em;width:12px;height:7px;border-left:2.5px solid var(--teal);border-bottom:2.5px solid var(--teal);transform:rotate(-45deg)}
-@media (max-width:760px){.offers{grid-template-columns:minmax(0,1fr)}.offer{border-right:0}.offer:nth-last-child(2){border-bottom:1px solid var(--line)}}
-
-/* plan de la maison */
-.house{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:32px;align-items:stretch}
-.plan{display:grid;gap:5px;background:var(--ink);border:5px solid var(--ink);border-radius:10px;min-height:380px;
-  grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(5,minmax(64px,1fr));
-  grid-template-areas:"cuisine cuisine salon salon salon sdb" "cuisine cuisine salon salon salon sdb" "cellier entree entree chambre chambre chambre" "garage garage bureau chambre chambre chambre" "garage garage bureau dressing dressing dressing"}
-.room{border:0;margin:0;padding:8px;background:var(--surface);color:var(--ink);font:600 .95rem/1.2 var(--body);cursor:pointer;border-radius:3px;display:flex;align-items:flex-end;text-align:left;overflow-wrap:anywhere;transition:background .15s}
-.room:hover{background:var(--teal-soft)}
-.room[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
-.detail{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:16px}
-.detail p{color:var(--muted)}
-@media (max-width:860px){.house{grid-template-columns:minmax(0,1fr)}.plan{min-height:320px}.room{font-size:.8rem;padding:6px}}
-
-/* home staging */
-.staging{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:start}
-.stage-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.stage-steps li{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:6px}
-.stage-steps p{color:var(--muted);font-size:.97rem}
-@media (max-width:860px){.staging{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:520px){.stage-steps{grid-template-columns:minmax(0,1fr)}}
-
-/* méthode */
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:s}
-.steps li{counter-increment:s;padding:22px 20px 0 0;border-top:6px solid var(--ink);display:flex;flex-direction:column;gap:8px}
-.steps li::before{content:"0" counter(s);font:800 2.2rem/1 var(--display);color:var(--teal);font-variant-numeric:tabular-nums}
-.steps p{color:var(--muted);font-size:.98rem}
-@media (max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}}
-@media (max-width:460px){.steps{grid-template-columns:minmax(0,1fr)}}
-
-/* tarifs */
-.prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.price{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:26px;display:flex;flex-direction:column;gap:14px}
-.price.star{border:2px solid var(--accent)}
-.amount{font:800 2.3rem/1 var(--display);font-variant-numeric:tabular-nums}
-.amount small{font:500 1rem var(--body);color:var(--muted)}
-.price .btn{margin-top:auto;align-self:flex-start}
-.note{margin-top:22px;color:var(--muted);font-size:.95rem;max-width:75ch}
-@media (max-width:860px){.prices{grid-template-columns:minmax(0,1fr)}}
-
-/* citation + zones */
-.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
-blockquote{margin:0;display:flex;flex-direction:column;gap:14px}
-blockquote p{font:500 clamp(1.3rem,2.4vw,1.75rem)/1.3 var(--display);letter-spacing:-.01em}
-cite{font-style:normal;color:var(--muted);font-size:.95rem}
-.towns{display:flex;flex-wrap:wrap;gap:8px}
-.towns li{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;font-size:.95rem}
-@media (max-width:760px){.duo{grid-template-columns:minmax(0,1fr)}}
-
-/* contact */
-.contact{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:40px}
-.ways{display:flex;flex-direction:column;gap:16px}
-.ways dt{font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
-.ways dd{margin:0 0 6px;font-size:1.1rem;font-weight:600}
-.ways dd a{text-decoration-color:var(--accent)}
-form{background:var(--surface);border:2px solid var(--ink);border-radius:var(--r);padding:26px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.f{display:flex;flex-direction:column;gap:6px}
-.f.full{grid-column:1/-1}
-label{font-weight:600;font-size:.92rem}
-input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;width:100%}
-textarea{min-height:96px;resize:vertical}
-form .hint{grid-column:1/-1;color:var(--muted);font-size:.9rem}
-@media (max-width:860px){.contact{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
-
-
-/* défilement vivant */
-.progress{position:fixed;top:0;left:0;right:0;height:4px;z-index:30;background:var(--accent);transform:scaleX(var(--sp,0));transform-origin:0 50%}
-header{transition:box-shadow .25s}
-header.scrolled{box-shadow:0 6px 24px -12px rgba(14,42,51,.45)}
-nav a{position:relative;padding:6px 0}
-nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s}
-nav a.on::after{transform:scaleX(1)}
-.rv{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:var(--rd,0s)}
-.rv.in{opacity:1;transform:none}
-#unit{transform:translateY(var(--py,0px))}
-.badge{transform:rotate(var(--br,0deg))}
-.labels{padding:26px 0 6px;border-top:1px solid var(--line)}
-.labels .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 12px;--m:0}
-.labels b{font:700 1.05rem/1 var(--display);margin-right:6px}
-.lab{--k:var(--m,0);display:inline-flex;align-items:center;gap:9px;text-decoration:none;font:700 1.02rem/1 var(--display);padding:11px 16px 11px 12px;border-radius:8px;border:2px solid var(--ink);background:var(--surface);color:var(--ink);transform:translate(calc(var(--x) * var(--k)),calc(var(--y) * var(--k))) rotate(calc(var(--a) * var(--k)));transition:background .15s,color .15s;will-change:transform}
-.lab::before{content:"";width:9px;height:9px;border-radius:50%;border:2px solid currentColor;flex:none}
-.lab.t{background:var(--teal);border-color:var(--teal);color:var(--surface)}
-.lab.o{background:var(--accent);border-color:var(--accent);color:#14262B}
-.lab:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.steps{position:relative}
-.steps::before{content:"";position:absolute;top:0;left:0;height:6px;width:var(--fill,0%);background:var(--accent);z-index:1}
-@media (max-width:860px){.steps::before{display:none}}
 /* avant / après */
-.bas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.ba{margin:0;display:flex;flex-direction:column;gap:10px}
-.ba-view{position:relative;aspect-ratio:1168/880;border-radius:var(--r);overflow:hidden;border:2px solid var(--ink);background:var(--surface);--p:50%}
+.ba{margin:0;display:flex;flex-direction:column;gap:14px}
+.ba-view{position:relative;aspect-ratio:1168/880;border-radius:var(--r);overflow:hidden;background:var(--line);box-shadow:0 30px 60px -30px rgba(28,42,46,.45);--p:50%}
+.hero .ba-view{aspect-ratio:1/1.02}
 .ba-view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .ba-before{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
-.ba-line{position:absolute;top:0;bottom:0;left:var(--p);width:4px;margin-left:-2px;background:#fff;box-shadow:0 0 0 1px rgba(14,42,51,.35);pointer-events:none}
-.ba-line::after{content:"";position:absolute;top:50%;left:50%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:var(--accent);border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.3)}
-.ba-tag{position:absolute;top:10px;font:700 .72rem/1 var(--body);letter-spacing:.1em;text-transform:uppercase;padding:6px 9px;border-radius:6px;background:rgba(14,42,51,.82);color:#fff;pointer-events:none}
-.ba-tag.l{left:10px}.ba-tag.r{right:10px;background:var(--accent);color:#14262B}
+.ba-line{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:#fff;pointer-events:none}
+.ba-line::after{content:"‹ ›";position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:#fff;color:var(--ink);font:700 1.15rem/46px var(--sans);text-align:center;box-shadow:0 6px 18px rgba(28,42,46,.35)}
+.ba-tag{position:absolute;bottom:14px;font:700 .7rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--ink);pointer-events:none}
+.ba-tag.l{left:14px}.ba-tag.r{right:14px;background:var(--accent)}
 .ba-view input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;border:0;padding:0}
-.ba-view:focus-within{outline:3px solid var(--accent);outline-offset:3px}
-.ba figcaption{font-weight:600}
-@media (max-width:860px){.bas{grid-template-columns:minmax(0,1fr)}}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}#unit,.badge,.lab{transform:none}}
+.ba-view:focus-within{outline:3px solid var(--teal);outline-offset:4px}
+.ba figcaption{font-family:var(--serif);font-size:1.45rem}
+.bas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}
+.after-cta{margin-top:54px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.after-cta p{font-family:var(--serif);font-size:1.9rem;line-height:1.1}
+.fine{font-size:.84rem;color:var(--muted)}
 
-/* conversion : parcours court, un appel à l'action par écran */
-.badge{width:132px;height:132px;padding:15px 14px 11px}
-.hero{padding:40px 0 60px}
-.hero-text{gap:18px}
-section{padding:64px 0}
-.offer .btn{margin-top:auto;align-self:flex-start}
-.offer{gap:12px}
-.cta-strip{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;background:var(--surface);border:2px solid var(--ink);border-radius:var(--r);padding:18px 22px}
-.cta-strip p{font:700 1.25rem/1.2 var(--display);margin-right:auto}
-.cta-strip span{flex-basis:100%;color:var(--muted);font-size:.85rem}
-.steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px}
-.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:start}
-.qs{display:flex;flex-direction:column;border-top:2px solid var(--ink)}
-.qs details{border-bottom:1px solid var(--line)}
-.qs summary{cursor:pointer;list-style:none;padding:16px 36px 16px 0;font:700 1.08rem/1.3 var(--display);position:relative}
-.qs summary::-webkit-details-marker{display:none}
-.qs summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);font:500 1.6rem/1 var(--body);color:var(--accent-text)}
-.qs details[open] summary::after{content:"−"}
-.qs details p{color:var(--muted);padding:0 0 18px;max-width:62ch}
-fieldset.needs{border:0;padding:0;margin:0;min-width:0;flex-direction:row;flex-wrap:wrap;gap:8px}
-.needs legend{font:700 1.15rem/1.2 var(--display);padding:0;margin-bottom:10px}
-.needs input{position:absolute;opacity:0;width:1px;height:1px}
-.needs label{cursor:pointer;padding:10px 16px;border-radius:999px;border:2px solid var(--line);background:var(--bg);font-weight:600;font-size:.95rem;transition:background .15s,border-color .15s}
-.needs input:checked+label{background:var(--teal);border-color:var(--teal);color:var(--surface)}
-.needs input:focus-visible+label{outline:3px solid var(--accent);outline-offset:2px}
+/* esprit */
+.spirit{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.quote{font-family:var(--serif);font-size:clamp(2.1rem,5.2vw,4.2rem);line-height:1.05;text-align:center;max-width:17ch;margin:0 auto;text-wrap:balance}
+.quote em{color:var(--accent-text)}
+.sign{text-align:center;margin-top:22px;color:var(--muted);font-weight:600}
+.values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:80px}
+.values li{border-top:1px solid var(--ink);padding-top:22px;display:flex;flex-direction:column;gap:10px}
+.values p{color:var(--muted)}
+
+/* prestations */
+.offers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.offer{border-radius:var(--r);padding:38px;display:flex;flex-direction:column;gap:16px;min-height:330px;transition:transform .3s}
+.offer:hover{transform:translateY(-4px)}
+.offer:nth-child(1){background:var(--sun)}.offer:nth-child(2){background:var(--aqua)}
+.offer:nth-child(3){background:var(--rose)}.offer:nth-child(4){background:var(--peach)}
+.offer svg{width:54px;height:54px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.offer h3{font-size:2.3rem}
+.offer p{max-width:36ch}
+.offer ul{font-size:.95rem;font-weight:600;display:flex;flex-direction:column;gap:4px}
+.offer li::before{content:"— "}
+.offer .more{margin-top:auto}
+
+/* pièces + questions : même accordéon */
+.split{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:start}
+.split .head{margin:0;position:sticky;top:110px}
+.acc{border-top:1px solid var(--ink)}
+.acc details{border-bottom:1px solid var(--line)}
+.acc summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 4px;font-family:var(--serif);font-size:1.75rem;line-height:1.1;transition:color .2s,padding .3s}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"+";font:400 1.7rem/1 var(--sans);color:var(--teal);transition:transform .3s}
+.acc details[open] summary{color:var(--accent-text);font-style:italic}
+.acc details[open] summary::after{transform:rotate(45deg)}
+.acc summary:hover{padding-left:12px}
+.acc .in{padding:0 4px 26px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.acc .in p{color:var(--muted);max-width:58ch}
+.acc.q summary{font-size:1.45rem}
+.ticks{display:flex;flex-direction:column;gap:6px}
+.ticks li{padding-left:26px;position:relative}
+.ticks li::before{content:"";position:absolute;left:2px;top:.52em;width:12px;height:6px;border-left:2px solid var(--teal);border-bottom:2px solid var(--teal);transform:rotate(-45deg)}
+
+/* étapes */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;counter-reset:s}
+.steps li{counter-increment:s;display:flex;flex-direction:column;gap:10px}
+.steps li::before{content:"0" counter(s);font:400 4.6rem/1 var(--serif);color:var(--accent);font-variant-numeric:tabular-nums}
+.steps p{color:var(--muted)}
+
+/* tarifs */
+.prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.price{padding:40px 34px;display:flex;flex-direction:column;gap:16px;border-right:1px solid var(--line)}
+.price:last-child{border-right:0}
+.price.star{background:var(--peach)}
+.price h3{font-size:1.5rem}
+.amount{font:400 3.6rem/1 var(--serif);font-variant-numeric:tabular-nums}
+.amount small{font:600 .95rem var(--sans);color:var(--muted)}
+.price .btn{margin-top:auto;align-self:flex-start}
+.note{margin-top:24px;color:var(--muted);font-size:.88rem;max-width:80ch}
+
+/* avis */
+.voice{background:var(--aqua);border-radius:var(--r);padding:64px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:56px;align-items:center}
+blockquote{margin:0;display:flex;flex-direction:column;gap:18px}
+blockquote p{font-family:var(--serif);font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.15}
+cite{font-style:normal;font-weight:600;font-size:.92rem}
+.zone{display:flex;flex-direction:column;gap:12px;align-items:flex-start;border-left:1px solid rgba(28,42,46,.25);padding-left:40px}
+.zone p{font-size:.98rem}
+
+/* contact */
+.contact-panel{border-radius:40px;padding:64px;background:linear-gradient(100deg,var(--sun),var(--rose));display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:start}
+.contact-panel .head{margin:0}
+.ways{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.ways a,.ways span{font-weight:700;text-decoration:none}
+.ways a{border-bottom:1.5px solid var(--ink);align-self:flex-start;padding-bottom:1px}
+.ways small{font-size:.74rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);margin-top:12px}
+form{background:var(--paper);border-radius:var(--r);padding:34px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;box-shadow:0 30px 60px -34px rgba(28,42,46,.5)}
+.f{display:flex;flex-direction:column;gap:7px}
+.f.full{grid-column:1/-1}
+label{font-weight:700;font-size:.9rem}
 .opt{font-weight:400;color:var(--muted)}
-textarea{min-height:72px}
+input,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;width:100%}
+input:focus,textarea:focus{border-color:var(--teal);outline:0}
+textarea{min-height:78px;resize:vertical}
+fieldset.needs{border:0;padding:0;margin:0;min-width:0;flex-direction:row;flex-wrap:wrap;gap:8px}
+.needs legend{font-family:var(--serif);font-size:1.7rem;line-height:1.1;padding:0;margin-bottom:12px}
+.needs input{position:absolute;opacity:0;width:1px;height:1px}
+.needs label{cursor:pointer;padding:11px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-weight:600;font-size:.94rem;transition:background .15s,border-color .15s,color .15s}
+.needs input:checked+label{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.needs input:focus-visible+label{outline:3px solid var(--teal);outline-offset:2px}
 form .btn{width:100%}
+form .fine{grid-column:1/-1}
+
+footer{padding:56px 0 64px;color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:40px}
+.foot-logo{width:150px;flex:none}
 .dock{display:none}
-@media (max-width:860px){
-  .steps{grid-template-columns:minmax(0,1fr);row-gap:24px}
-  .faq{grid-template-columns:minmax(0,1fr)}
-  .dock{position:fixed;left:0;right:0;bottom:0;z-index:25;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);transition:transform .3s}
-  .dock .btn{flex:1;padding:12px 10px}
+
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:var(--rd,0s)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  section{padding:72px 0}
+  .head{margin-bottom:36px}
+  nav{display:none}
+  header .btn{display:none}
+  .hero{padding:28px 0 64px}
+  .hero .wrap,.split,.voice,.contact-panel{grid-template-columns:minmax(0,1fr)}
+  .hero .wrap{gap:56px}
+  .split{gap:32px}
+  .split .head{position:static}
+  .sticker{left:-8px;top:-38px;width:118px;height:118px;padding:14px 13px 9px}
+  .hero .ba-view{aspect-ratio:1168/880}
+  .bas,.offers,.values,.steps,.prices{grid-template-columns:minmax(0,1fr)}
+  .values{margin-top:54px;gap:28px}
+  .offer{min-height:0;padding:30px}
+  .price{border-right:0;border-bottom:1px solid var(--line)}
+  .price:last-child{border-bottom:0}
+  .voice{padding:36px 28px;gap:30px}
+  .zone{border-left:0;padding-left:0;border-top:1px solid rgba(28,42,46,.25);padding-top:26px}
+  .contact-panel{padding:36px 20px;border-radius:30px;gap:30px}
+  form{padding:24px 20px}
+  .acc summary{font-size:1.5rem}
+  .dock{position:fixed;left:0;right:0;bottom:0;z-index:35;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(255,252,249,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);transition:transform .3s}
+  .dock .btn{flex:1;padding:13px 10px}
   .dock.off{transform:translateY(110%)}
-  body{padding-bottom:72px}
-  header .btn-main{display:none}
-  .contact{gap:14px}
-  .contact > .head{display:contents}
-  .contact form{order:1;margin:10px 0 18px}
-  .contact .ways{order:2}
-  .badge{width:104px;height:104px;padding:12px 11px 8px}
-  .hero{padding:24px 0 44px}
+  body{padding-bottom:74px}
 }
-@media (prefers-reduced-motion:reduce){.dock{transition:none}}
-footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--muted);font-size:.92rem}
-footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-between;align-items:center}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.it,.btn{transition:none}}
+@media (max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.btn,.offer,.dock{transition:none}.sticker{transform:rotate(-8deg)}}
 </style>
 </head>
 <body>
@@ -276,8 +240,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-bet
     </a>
     <nav aria-label="Navigation principale">
       <ul>
-        <li><a href="#avant-apres">Avant / Après</a></li>
         <li><a href="#prestations">Prestations</a></li>
+        <li><a href="#avant-apres">Avant / Après</a></li>
         <li><a href="#tarifs">Tarifs</a></li>
         <li><a href="#questions">Questions</a></li>
       </ul>
@@ -291,40 +255,90 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-bet
 <section class="hero">
   <div class="wrap">
     <div class="hero-text">
-      <div class="badge"><svg class="lockup" viewBox="-12 -10 144 158" role="img" aria-label="Logo H.O.O.M, Home &amp; Office Organiser, by Mymy"><path id="arc-h" d="M-1.7 52.9A66 66 0 0 1 50.5 5" fill="none"/><text font-family="Zilla Slab,Rockwell,serif" font-weight="700" font-size="12.5" letter-spacing="2.2" fill="var(--teal)"><textPath href="#arc-h" startOffset="50%" text-anchor="middle">BY MYMY</textPath></text><g fill="none" stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round"><path d="M3 93H121" stroke-width="3"/><path d="M52 47 86 13l34 34" stroke-width="6"/><path d="M60 45v48M112 45v48" stroke-width="4"/><path d="M68 42h36v51H68zM68 59h36M68 76h36M86 42v51" stroke-width="2.2"/><path d="M8 66h44M12 66v27M48 66v27M38 66v27M38 78h10" stroke-width="2.2"/><rect x="19" y="44" width="20" height="14" rx="1.5" stroke-width="2.2"/><path d="M29 58v8M24 66h10" stroke-width="2.2"/></g><rect x="71" y="48" width="12" height="10" rx="1.5" fill="var(--teal)"/><rect x="89" y="50" width="12" height="8" rx="1.5" fill="var(--accent)"/><rect x="71" y="66" width="12" height="9" rx="1.5" fill="var(--accent)"/><rect x="89" y="64" width="12" height="11" rx="1.5" fill="var(--teal)"/><rect x="71" y="81" width="12" height="11" rx="1.5" fill="var(--teal)"/><rect x="89" y="81" width="12" height="11" rx="1.5" fill="var(--accent)"/><path transform="translate(3.5 0)" d="M44 65v-6m0 0c-3-1-4-4-4-6 3 0 4 3 4 6Zm0 0c3-1 4-4 4-6-3 0-4 3-4 6Z" fill="var(--teal)" stroke="var(--teal)" stroke-width="1.2" stroke-linejoin="round"/><g font-family="Zilla Slab,Rockwell,serif" font-weight="700" font-size="31" letter-spacing="1" text-anchor="middle"><text x="61.2" y="129.2" fill="var(--teal)" opacity=".35">H.O.O.M</text><text x="60" y="128" fill="var(--accent)">H.O.O.M</text></g><text x="60" y="143" text-anchor="middle" font-family="Figtree,Arial,sans-serif" font-weight="700" font-size="6.6" letter-spacing="1.25" fill="var(--ink)">HOME &amp; OFFICE ORGANISER</text></svg></div>
-      <p class="eyebrow">Home &amp; Office Organiser · Martinique</p>
-      <h1>Chaque chose <em>à sa place</em>, chez vous comme au bureau.</h1>
-      <p class="lead">Mymy range avec vous votre maison, vos bureaux ou le bien que vous vendez. Le premier rendez-vous est offert et sans engagement.</p>
+      <p class="kicker">Home &amp; Office Organiser · Martinique</p>
+      <h1>Chaque chose <em>à sa place.</em></h1>
+      <p class="lead">Mymy range avec vous votre maison, vos bureaux ou le bien que vous vendez. Vous retrouvez de l'espace, du temps et l'esprit léger.</p>
       <div class="cta">
         <a class="btn btn-main" href="#contact">Réserver mon diagnostic offert</a>
-        <a class="btn btn-line" href="tel:0596631308">05 96 63 13 08</a>
+        <a class="tel" href="tel:0596631308">05 96 63 13 08</a>
       </div>
-      <ul class="facts">
-        <li>Diagnostic offert, sans engagement</li>
+      <ul class="trust">
+        <li>Premier rendez-vous offert</li>
         <li>50 % de crédit d'impôt à domicile</li>
         <li>Centre et Sud de la Martinique</li>
       </ul>
     </div>
-    <div class="unit" id="unit" aria-label="Illustration : une étagère qui se range">
-      <div class="shelf" id="shelf1"></div>
-      <div class="shelf" id="shelf2"></div>
-      <div class="shelf" id="shelf3"></div>
-      <div class="unit-foot">
-        <span id="unit-label">Après notre passage.</span>
-        <button class="btn btn-line btn-small" id="mess" type="button" aria-pressed="false">Voir avant</button>
-      </div>
+    <div class="hero-visual">
+      <div class="sticker" aria-hidden="true"><svg class="lockup" viewBox="-12 -10 144 158" role="img" aria-label="Logo H.O.O.M, Home &amp; Office Organiser, by Mymy"><path id="arc-h" d="M-1.7 52.9A66 66 0 0 1 50.5 5" fill="none"/><text font-family="Zilla Slab,Rockwell,serif" font-weight="700" font-size="12.5" letter-spacing="2.2" fill="var(--teal)"><textPath href="#arc-h" startOffset="50%" text-anchor="middle">BY MYMY</textPath></text><g fill="none" stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round"><path d="M3 93H121" stroke-width="3"/><path d="M52 47 86 13l34 34" stroke-width="6"/><path d="M60 45v48M112 45v48" stroke-width="4"/><path d="M68 42h36v51H68zM68 59h36M68 76h36M86 42v51" stroke-width="2.2"/><path d="M8 66h44M12 66v27M48 66v27M38 66v27M38 78h10" stroke-width="2.2"/><rect x="19" y="44" width="20" height="14" rx="1.5" stroke-width="2.2"/><path d="M29 58v8M24 66h10" stroke-width="2.2"/></g><rect x="71" y="48" width="12" height="10" rx="1.5" fill="var(--teal)"/><rect x="89" y="50" width="12" height="8" rx="1.5" fill="var(--accent)"/><rect x="71" y="66" width="12" height="9" rx="1.5" fill="var(--accent)"/><rect x="89" y="64" width="12" height="11" rx="1.5" fill="var(--teal)"/><rect x="71" y="81" width="12" height="11" rx="1.5" fill="var(--teal)"/><rect x="89" y="81" width="12" height="11" rx="1.5" fill="var(--accent)"/><path transform="translate(3.5 0)" d="M44 65v-6m0 0c-3-1-4-4-4-6 3 0 4 3 4 6Zm0 0c3-1 4-4 4-6-3 0-4 3-4 6Z" fill="var(--teal)" stroke="var(--teal)" stroke-width="1.2" stroke-linejoin="round"/><g font-family="Zilla Slab,Rockwell,serif" font-weight="700" font-size="31" letter-spacing="1" text-anchor="middle"><text x="61.2" y="129.2" fill="var(--teal)" opacity=".35">H.O.O.M</text><text x="60" y="128" fill="var(--accent)">H.O.O.M</text></g><text x="60" y="143" text-anchor="middle" font-family="Figtree,Arial,sans-serif" font-weight="700" font-size="6.6" letter-spacing="1.25" fill="var(--ink)">HOME &amp; OFFICE ORGANISER</text></svg></div>
+      <figure class="ba">
+        <div class="ba-view" id="hero-ba">
+          <img src="photos/dressing-apres.jpg" width="1168" height="880" alt="Placard de chambre après rangement">
+          <img class="ba-before" src="photos/dressing-avant.jpg" width="1168" height="880" alt="Placard de chambre avant rangement">
+          <span class="ba-tag l">Avant</span><span class="ba-tag r">Après</span><span class="ba-line"></span>
+          <input type="range" id="ba-dressing" min="0" max="100" value="50" aria-label="Comparer avant et après : placard de chambre">
+        </div>
+      </figure>
     </div>
   </div>
 </section>
 
-<div class="labels" id="labels"><div class="wrap"><b>Je veux ranger :</b><a class="lab " href="#contact" data-need="Rangement à domicile" style="--x:-14px;--y:10px;--a:-9deg">Cuisine</a><a class="lab t" href="#contact" data-need="Rangement à domicile" style="--x:8px;--y:-12px;--a:7deg">Placards</a><a class="lab " href="#contact" data-need="Rangement à domicile" style="--x:-6px;--y:14px;--a:-5deg">Dressing</a><a class="lab o" href="#contact" data-need="Rangement à domicile" style="--x:12px;--y:6px;--a:11deg">Garage</a><a class="lab " href="#contact" data-need="Rangement de bureaux" style="--x:-10px;--y:-10px;--a:-8deg">Bureaux</a><a class="lab t" href="#contact" data-need="Rangement de bureaux" style="--x:6px;--y:12px;--a:6deg">Papiers</a><a class="lab o" href="#contact" data-need="Home staging avant une vente" style="--x:-8px;--y:-6px;--a:-10deg">Home staging</a><a class="lab " href="#contact" data-need="Conseil sur un point précis" style="--x:10px;--y:10px;--a:8deg">Conseil</a></div></div>
+<section class="spirit">
+  <div class="wrap">
+    <p class="quote">« Prendre soin de votre maison, <em>comme si c'était la nôtre.</em> »</p>
+    <p class="sign">Myriam Rovela, fondatrice</p>
+    <ul class="values">
+      <li><h3>Sur mesure</h3><p>Nous partons de vos habitudes de vie et de vos attentes, jamais d'un modèle tout fait.</p></li>
+      <li><h3>Avec vous, ou pour vous</h3><p>Vous triez à nos côtés pour apprendre la méthode, ou vous nous confiez tout.</p></li>
+      <li><h3>Fait pour durer</h3><p>Inspirée de Marie Kondo, notre méthode donne à chaque objet une place logique, facile à tenir.</p></li>
+    </ul>
+  </div>
+</section>
 
-<section id="avant-apres">
+<section id="prestations">
   <div class="wrap">
     <div class="head">
-      <p class="eyebrow">Avant / Après</p>
-      <h2>La différence se voit tout de suite</h2>
-      <p class="lead">Faites glisser le curseur sur chaque photo pour comparer.</p>
+      <p class="kicker">Nos prestations</p>
+      <h2>Que voulez-vous <em>ranger ?</em></h2>
+    </div>
+    <div class="offers">
+      <article class="offer">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 23 24 8l17 15M12 20v20h24V20M18 28h12M18 34h12"/></svg>
+        <h3>Ma maison</h3>
+        <p>Toutes les pièces, de la cuisine au garage, en passant par les placards des chambres.</p>
+        <ul><li>Tri, désencombrement, mise en ordre</li><li>50 % de crédit d'impôt</li></ul>
+        <a class="more" href="#contact" data-need="Rangement à domicile">Ranger ma maison</a>
+      </article>
+      <article class="offer">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 24h38M9 24v16M39 24v16M29 24v16M29 32h10M16 9h14v10H16zM23 19v5"/></svg>
+        <h3>Mes bureaux</h3>
+        <p>Des dossiers que l'on retrouve et des postes de travail dégagés.</p>
+        <ul><li>Rangement et classement des papiers</li><li>Organisation des bureaux</li></ul>
+        <a class="more" href="#contact" data-need="Rangement de bureaux">Ranger mes bureaux</a>
+      </article>
+      <article class="offer">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 25 24 10l17 15M12 22v18h24V22M21 40V30h6v10M40 4v8M36 8h8"/></svg>
+        <h3>Un bien à vendre</h3>
+        <p>Du home staging pour que votre logement plaise dès la première visite.</p>
+        <ul><li>Dépersonnaliser et désencombrer</li><li>Agencer pour les futurs acheteurs</li></ul>
+        <a class="more" href="#contact" data-need="Home staging avant une vente">Préparer ma vente</a>
+      </article>
+      <article class="offer">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 9h34v22H23l-9 8v-8H7zM15 17h18M15 23h11"/></svg>
+        <h3>Un conseil précis</h3>
+        <p>Un placard qui déborde, des papiers qui s'accumulent ? Nous réglons ce point ensemble.</p>
+        <ul><li>Une difficulté, une marche à suivre</li></ul>
+        <a class="more" href="#contact" data-need="Conseil sur un point précis">Demander un conseil</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="avant-apres" style="padding-top:0">
+  <div class="wrap">
+    <div class="head center">
+      <p class="kicker">Avant / Après</p>
+      <h2>La différence se voit <em>tout de suite.</em></h2>
+      <p class="lead">Faites glisser le curseur pour comparer.</p>
     </div>
     <div class="bas">
       <figure class="ba">
@@ -332,118 +346,44 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-bet
           <img src="photos/cuisine-apres.jpg" width="1168" height="880" loading="lazy" alt="Cuisine et garde-manger après rangement">
           <img class="ba-before" src="photos/cuisine-avant.jpg" width="1168" height="880" loading="lazy" alt="Cuisine et garde-manger avant rangement">
           <span class="ba-tag l">Avant</span><span class="ba-tag r">Après</span><span class="ba-line"></span>
-          <input type="range" id="ba-cuisine" min="0" max="100" value="50" aria-label="Comparer avant et après : Cuisine et garde-manger">
+          <input type="range" id="ba-cuisine" min="0" max="100" value="50" aria-label="Comparer avant et après : cuisine et garde-manger">
         </div>
         <figcaption>Cuisine et garde-manger</figcaption>
-      </figure>
-      <figure class="ba">
-        <div class="ba-view">
-          <img src="photos/dressing-apres.jpg" width="1168" height="880" loading="lazy" alt="Placard de chambre après rangement">
-          <img class="ba-before" src="photos/dressing-avant.jpg" width="1168" height="880" loading="lazy" alt="Placard de chambre avant rangement">
-          <span class="ba-tag l">Avant</span><span class="ba-tag r">Après</span><span class="ba-line"></span>
-          <input type="range" id="ba-dressing" min="0" max="100" value="50" aria-label="Comparer avant et après : Placard de chambre">
-        </div>
-        <figcaption>Placard de chambre</figcaption>
       </figure>
       <figure class="ba">
         <div class="ba-view">
           <img src="photos/bureau-apres.jpg" width="1168" height="880" loading="lazy" alt="Bureau et papiers après rangement">
           <img class="ba-before" src="photos/bureau-avant.jpg" width="1168" height="880" loading="lazy" alt="Bureau et papiers avant rangement">
           <span class="ba-tag l">Avant</span><span class="ba-tag r">Après</span><span class="ba-line"></span>
-          <input type="range" id="ba-bureau" min="0" max="100" value="50" aria-label="Comparer avant et après : Bureau et papiers">
+          <input type="range" id="ba-bureau" min="0" max="100" value="50" aria-label="Comparer avant et après : bureau et papiers">
         </div>
         <figcaption>Bureau et papiers</figcaption>
       </figure>
     </div>
-    <div class="cta-strip">
+    <div class="after-cta">
       <p>Envie du même résultat chez vous ?</p>
       <a class="btn btn-main" href="#contact">Réserver mon diagnostic offert</a>
-      <span>Photos d'illustration.</span>
+      <span class="fine">Photos d'illustration.</span>
     </div>
   </div>
 </section>
 
-<section id="prestations">
-  <div class="wrap">
+<section id="pieces" style="padding-top:0">
+  <div class="wrap split">
     <div class="head">
-      <p class="eyebrow">Nos prestations</p>
-      <h2>Que voulez-vous ranger ?</h2>
-      <p class="lead">Choisissez votre situation, nous vous rappelons sous 24 h.</p>
+      <p class="kicker">À domicile</p>
+      <h2>Toute la maison, <em>pièce par pièce.</em></h2>
+      <p class="lead">Ouvrez une pièce pour voir ce que nous y faisons.</p>
     </div>
-    <div class="offers">
-      <article class="offer">
-        <span class="tag">Particuliers</span>
-        <h3>Ma maison</h3>
-        <p>Toutes les pièces, avec vous ou pour vous.</p>
-        <ul class="ticks">
-          <li>Cuisine, placards des chambres, dressing</li>
-          <li>Garage, cellier, buanderie</li>
-          <li>50 % de crédit d'impôt</li>
-        </ul>
-        <a class="btn btn-line btn-small" href="#contact" data-need="Rangement à domicile">Ranger ma maison</a>
-      </article>
-      <article class="offer">
-        <span class="tag">Professionnels</span>
-        <h3>Mes bureaux</h3>
-        <p>Des dossiers que l'on retrouve, des bureaux dégagés.</p>
-        <ul class="ticks">
-          <li>Rangement et classement des papiers</li>
-          <li>Organisation des bureaux</li>
-          <li>Archives et fournitures en ordre</li>
-        </ul>
-        <a class="btn btn-line btn-small" href="#contact" data-need="Rangement de bureaux">Ranger mes bureaux</a>
-      </article>
-      <article class="offer">
-        <span class="tag">Vente immobilière</span>
-        <h3>Un bien à vendre</h3>
-        <p>Du home staging pour plaire dès la première visite.</p>
-        <ul class="ticks">
-          <li>Dépersonnaliser le logement</li>
-          <li>Désencombrer les pièces</li>
-          <li>Agencer pour les futurs acheteurs</li>
-        </ul>
-        <a class="btn btn-line btn-small" href="#contact" data-need="Home staging avant une vente">Préparer ma vente</a>
-      </article>
-      <article class="offer">
-        <span class="tag">À la carte</span>
-        <h3>Un conseil précis</h3>
-        <p>Un point vous bloque ? Nous le réglons ensemble.</p>
-        <ul class="ticks">
-          <li>Un placard qui déborde</li>
-          <li>Des papiers qui s'accumulent</li>
-          <li>Une pièce difficile à organiser</li>
-        </ul>
-        <a class="btn btn-line btn-small" href="#contact" data-need="Conseil sur un point précis">Demander un conseil</a>
-      </article>
-    </div>
+    <div class="acc" id="rooms"></div>
   </div>
 </section>
 
-<section id="pieces">
+<section id="methode" class="spirit">
   <div class="wrap">
     <div class="head">
-      <p class="eyebrow">À domicile</p>
-      <h2>Toute la maison, pièce par pièce</h2>
-      <p class="lead">Choisissez une pièce sur le plan pour voir ce que nous y faisons.</p>
-    </div>
-    <div class="house">
-      <div class="plan" id="plan" role="group" aria-label="Plan de la maison"></div>
-      <div class="detail" aria-live="polite">
-        <p class="eyebrow" id="room-kicker">Pièce sélectionnée</p>
-        <h3 id="room-title"></h3>
-        <p id="room-text"></p>
-        <ul class="ticks" id="room-list"></ul>
-        <a class="btn btn-main" id="room-cta" href="#contact" data-need="Rangement à domicile" style="align-self:flex-start;margin-top:auto">Faire ranger cette pièce</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="methode">
-  <div class="wrap">
-    <div class="head">
-      <p class="eyebrow">Comment ça se passe</p>
-      <h2>Trois étapes, pas une de plus</h2>
+      <p class="kicker">Comment ça se passe</p>
+      <h2>Trois étapes, <em>pas une de plus.</em></h2>
     </div>
     <ol class="steps">
       <li><h3>Vous nous contactez</h3><p>Par WhatsApp, téléphone ou formulaire. Nous vous rappelons sous 24 h.</p></li>
@@ -456,188 +396,139 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-bet
 <section id="tarifs">
   <div class="wrap">
     <div class="head">
-      <p class="eyebrow">Tarifs</p>
-      <h2>Des formules claires</h2>
+      <p class="kicker">Tarifs</p>
+      <h2>Des formules <em>claires.</em></h2>
     </div>
     <div class="prices">
       <article class="price">
         <h3>Diagnostic</h3>
         <p class="amount">Offert</p>
-        <ul class="ticks">
-          <li>Visite sur place</li>
-          <li>Analyse de vos habitudes et besoins</li>
-          <li>Présentation du plan d'action</li>
-          <li>Sans engagement</li>
-        </ul>
-        <a class="btn btn-line btn-small" href="#contact">Réserver</a>
+        <ul class="ticks"><li>Visite sur place</li><li>Présentation du plan d'action</li><li>Sans engagement</li></ul>
+        <a class="btn btn-ghost btn-small" href="#contact">Réserver</a>
       </article>
       <article class="price star">
         <h3>Rangement à domicile</h3>
         <p class="amount">42 € <small>/ heure</small></p>
-        <ul class="ticks">
-          <li>Soit 21 €/h après crédit d'impôt</li>
-          <li>+ 15 € de frais de déplacement</li>
-          <li>Facturation à l'heure, sans forfait imposé</li>
-          <li>Attestation fiscale fournie chaque année</li>
-        </ul>
-        <a class="btn btn-main btn-small" href="#contact">Demander un devis</a>
+        <ul class="ticks"><li>Soit 21 €/h après crédit d'impôt</li><li>+ 15 € de frais de déplacement</li><li>À l'heure, sans forfait imposé</li></ul>
+        <a class="btn btn-main btn-small" href="#contact" data-need="Rangement à domicile">Demander un devis</a>
       </article>
       <article class="price">
         <h3>Bureaux, home staging, conseil</h3>
         <p class="amount">Sur devis</p>
-        <ul class="ticks">
-          <li>Devis gratuit après échange</li>
-          <li>Adapté à la surface et au volume à traiter</li>
-          <li>Intervention ponctuelle ou en plusieurs séances</li>
-        </ul>
-        <a class="btn btn-line btn-small" href="#contact">Demander un devis</a>
+        <ul class="ticks"><li>Devis gratuit après échange</li><li>Selon la surface et le volume</li><li>Ponctuel ou en plusieurs séances</li></ul>
+        <a class="btn btn-ghost btn-small" href="#contact">Demander un devis</a>
       </article>
     </div>
     <p class="note">H.O.O.M est une activité de J'MTD, société déclarée Services à la Personne (N° SAP802877779). Le crédit d'impôt de 50 % s'applique aux prestations réalisées au domicile des particuliers. Les prestations en locaux professionnels n'y ouvrent pas droit ; pour le home staging, l'éligibilité est précisée au devis.</p>
   </div>
 </section>
 
-<section>
-  <div class="wrap duo">
-    <blockquote>
-      <p>« Après le coaching rangement, notre maison respire enfin. Chaque chose a sa place, on retrouve tout en quelques secondes, on reçoit sans stress. »</p>
-      <cite>Jean-Luc B., Rivière-Salée · client particulier</cite>
-    </blockquote>
-    <div class="head" style="margin:0">
-      <p class="eyebrow">Zone d'intervention</p>
-      <h3>Centre et Sud de la Martinique</h3>
-      <p style="color:var(--muted)">De Fort-de-France au Marin, autour de Rivière-Salée. Une autre commune ? Contactez-nous, nous étudions chaque demande.</p>
-      <a class="btn btn-main" href="#contact" style="align-self:flex-start">Réserver mon diagnostic offert</a>
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="voice">
+      <blockquote>
+        <p>« Après le coaching rangement, notre maison respire enfin. Chaque chose a sa place, on retrouve tout en quelques secondes, on reçoit sans stress. »</p>
+        <cite>Jean-Luc B., Rivière-Salée · client particulier</cite>
+      </blockquote>
+      <div class="zone">
+        <p class="kicker">Zone d'intervention</p>
+        <h3>Centre et Sud de la Martinique</h3>
+        <p>De Fort-de-France au Marin, autour de Rivière-Salée. Une autre commune ? Contactez-nous.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="questions">
-  <div class="wrap faq">
-    <div class="head" style="margin:0">
-      <p class="eyebrow">Questions fréquentes</p>
-      <h2>Vous hésitez encore ?</h2>
-      <a class="btn btn-line" href="https://wa.me/596696406743" target="_blank" rel="noopener" style="align-self:flex-start">Poser ma question sur WhatsApp</a>
+<section id="questions" style="padding-top:0">
+  <div class="wrap split">
+    <div class="head">
+      <p class="kicker">Questions fréquentes</p>
+      <h2>Vous hésitez <em>encore ?</em></h2>
+      <a class="more" href="https://wa.me/596696406743" target="_blank" rel="noopener">Poser ma question sur WhatsApp</a>
     </div>
-    <div class="qs">
-      <details open><summary>Le diagnostic est-il vraiment gratuit ?</summary><p>Oui. Le premier rendez-vous est offert et ne vous engage à rien. Vous recevez ensuite un devis gratuit.</p></details>
-      <details><summary>Comment fonctionne le crédit d'impôt ?</summary><p>Pour le rangement à votre domicile, l'État rembourse 50 % de vos dépenses via votre déclaration d'impôts, même si vous n'êtes pas imposable. Nous vous remettons une attestation fiscale chaque année.</p></details>
-      <details><summary>Dans quelles communes intervenez-vous ?</summary><p>Dans le Centre et le Sud de la Martinique : Rivière-Salée, Le Lamentin, Fort-de-France, Le Diamant, Saint-Esprit, Sainte-Luce, Trois-Îlets, Le Marin. Pour une autre commune, contactez-nous.</p></details>
-      <details><summary>Quand intervenez-vous ?</summary><p>Du lundi au vendredi, de 8 h à 18 h, aux créneaux que nous fixons ensemble.</p></details>
+    <div class="acc q">
+      <details open><summary>Le diagnostic est-il vraiment gratuit ?</summary><div class="in"><p>Oui. Le premier rendez-vous est offert et ne vous engage à rien. Vous recevez ensuite un devis gratuit.</p></div></details>
+      <details><summary>Comment fonctionne le crédit d'impôt ?</summary><div class="in"><p>Pour le rangement à votre domicile, l'État rembourse 50 % de vos dépenses via votre déclaration d'impôts, même si vous n'êtes pas imposable. Nous vous remettons une attestation fiscale chaque année.</p></div></details>
+      <details><summary>Dans quelles communes intervenez-vous ?</summary><div class="in"><p>Dans le Centre et le Sud de la Martinique : Rivière-Salée, Le Lamentin, Fort-de-France, Le Diamant, Saint-Esprit, Sainte-Luce, Trois-Îlets, Le Marin. Pour une autre commune, contactez-nous.</p></div></details>
+      <details><summary>Quand intervenez-vous ?</summary><div class="in"><p>Du lundi au vendredi, de 8 h à 18 h, aux créneaux que nous fixons ensemble.</p></div></details>
     </div>
   </div>
 </section>
 
-<section id="contact">
-  <div class="wrap contact">
-    <div class="head" style="margin:0">
-      <p class="eyebrow">Contact</p>
-      <h2>Réservez votre diagnostic offert</h2>
-      <p class="lead">Trois champs, un clic. Nous vous rappelons sous 24 h.</p>
-      <dl class="ways">
-        <dt>Téléphone</dt><dd><a href="tel:0596631308">05 96 63 13 08</a></dd>
-        <dt>WhatsApp</dt><dd><a href="https://wa.me/596696406743" target="_blank" rel="noopener">06 96 40 67 43</a></dd>
-        <dt>E-mail</dt><dd><a href="mailto:contact@jmtd.fr">contact@jmtd.fr</a></dd>
-        <dt>Horaires</dt><dd>Lundi au vendredi, 8 h à 18 h</dd>
-        <dt>Adresse</dt><dd>Quartier Les Digues, 97215 Rivière-Salée</dd>
-      </dl>
+<section id="contact" style="padding-top:0">
+  <div class="wrap">
+    <div class="contact-panel">
+      <div class="head">
+        <p class="kicker">Contact</p>
+        <h2>Réservez votre <em>diagnostic offert.</em></h2>
+        <p>Trois champs, un clic. Nous vous rappelons sous 24 h.</p>
+        <div class="ways">
+          <small>Téléphone</small><a href="tel:0596631308">05 96 63 13 08</a>
+          <small>WhatsApp</small><a href="https://wa.me/596696406743" target="_blank" rel="noopener">06 96 40 67 43</a>
+          <small>E-mail</small><a href="mailto:contact@jmtd.fr">contact@jmtd.fr</a>
+          <small>Horaires</small><span>Lundi au vendredi, 8 h à 18 h</span>
+        </div>
+      </div>
+      <form id="form" novalidate>
+        <fieldset class="f full needs">
+          <legend>Que voulez-vous ranger ?</legend>
+          <input type="radio" name="need" id="n-maison" value="Rangement à domicile" checked><label for="n-maison">Ma maison</label>
+          <input type="radio" name="need" id="n-bureaux" value="Rangement de bureaux"><label for="n-bureaux">Mes bureaux</label>
+          <input type="radio" name="need" id="n-vente" value="Home staging avant une vente"><label for="n-vente">Un bien à vendre</label>
+          <input type="radio" name="need" id="n-conseil" value="Conseil sur un point précis"><label for="n-conseil">Un conseil</label>
+        </fieldset>
+        <div class="f"><label for="f-name">Votre prénom</label><input id="f-name" autocomplete="given-name"></div>
+        <div class="f"><label for="f-town">Votre commune</label><input id="f-town" autocomplete="address-level2"></div>
+        <div class="f full"><label for="f-msg">Un mot sur votre besoin <span class="opt">(facultatif)</span></label><textarea id="f-msg"></textarea></div>
+        <div class="f full"><a class="btn btn-main" id="wa" href="https://wa.me/596696406743" target="_blank" rel="noopener">Envoyer sur WhatsApp</a></div>
+        <div class="f"><a class="btn btn-ghost btn-small" id="mail" href="mailto:contact@jmtd.fr">Envoyer par e-mail</a></div>
+        <div class="f"><a class="btn btn-ghost btn-small" href="tel:0596631308">Appeler</a></div>
+        <p class="fine">Diagnostic offert · Sans engagement · Rappel sous 24 h. Votre message est déjà rédigé, il ne reste qu'à l'envoyer.</p>
+      </form>
     </div>
-    <form id="form" novalidate>
-      <fieldset class="f full needs">
-        <legend>Que voulez-vous ranger ?</legend>
-        <input type="radio" name="need" id="n-maison" value="Rangement à domicile" checked><label for="n-maison">Ma maison</label>
-        <input type="radio" name="need" id="n-bureaux" value="Rangement de bureaux"><label for="n-bureaux">Mes bureaux</label>
-        <input type="radio" name="need" id="n-vente" value="Home staging avant une vente"><label for="n-vente">Un bien à vendre</label>
-        <input type="radio" name="need" id="n-conseil" value="Conseil sur un point précis"><label for="n-conseil">Un conseil</label>
-      </fieldset>
-      <div class="f"><label for="f-name">Votre prénom</label><input id="f-name" autocomplete="given-name"></div>
-      <div class="f"><label for="f-town">Votre commune</label><input id="f-town" autocomplete="address-level2"></div>
-      <div class="f full"><label for="f-msg">Un mot sur votre besoin <span class="opt">(facultatif)</span></label><textarea id="f-msg"></textarea></div>
-      <div class="f full"><a class="btn btn-main" id="wa" href="https://wa.me/596696406743" target="_blank" rel="noopener">Envoyer sur WhatsApp</a></div>
-      <div class="f"><a class="btn btn-line btn-small" id="mail" href="mailto:contact@jmtd.fr">Envoyer par e-mail</a></div>
-      <div class="f"><a class="btn btn-line btn-small" href="tel:0596631308">Appeler le 05 96 63 13 08</a></div>
-      <p class="hint">Diagnostic offert · Sans engagement · Rappel sous 24 h. Le message est déjà rédigé pour vous : il ne reste qu'à l'envoyer. E-mail : contact@jmtd.fr</p>
-    </form>
   </div>
 </section>
 
 </main>
 
 <div class="dock" id="dock">
-  <a class="btn btn-line" href="tel:0596631308">Appeler</a>
+  <a class="btn btn-ghost" href="tel:0596631308">Appeler</a>
   <a class="btn btn-main" href="#contact">Diagnostic offert</a>
 </div>
 
 <footer>
   <div class="wrap">
     <a class="foot-logo" href="#accueil" aria-label="Retour en haut de page"><svg class="lockup" viewBox="-12 -10 144 158" role="img" aria-label="Logo H.O.O.M, Home &amp; Office Organiser, by Mymy"><path id="arc-f" d="M-1.7 52.9A66 66 0 0 1 50.5 5" fill="none"/><text font-family="Zilla Slab,Rockwell,serif" font-weight="700" font-size="12.5" letter-spacing="2.2" fill="var(--teal)"><textPath href="#arc-f" startOffset="50%" text-anchor="middle">BY MYMY</textPath></text><g fill="none" stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round"><path d="M3 93H121" stroke-width="3"/><path d="M52 47 86 13l34 34" stroke-width="6"/><path d="M60 45v48M112 45v48" stroke-width="4"/><path d="M68 42h36v51H68zM68 59h36M68 76h36M86 42v51" stroke-width="2.2"/><path d="M8 66h44M12 66v27M48 66v27M38 66v27M38 78h10" stroke-width="2.2"/><rect x="19" y="44" width="20" height="14" rx="1.5" stroke-width="2.2"/><path d="M29 58v8M24 66h10" stroke-width="2.2"/></g><rect x="71" y="48" width="12" height="10" rx="1.5" fill="var(--teal)"/><rect x="89" y="50" width="12" height="8" rx="1.5" fill="var(--accent)"/><rect x="71" y="66" width="12" height="9" rx="1.5" fill="var(--accent)"/><rect x="89" y="64" width="12" height="11" rx="1.5" fill="var(--teal)"/><rect x="71" y="81" width="12" height="11" rx="1.5" fill="var(--teal)"/><rect x="89" y="81" width="12" height="11" rx="1.5" fill="var(--accent)"/><path transform="translate(3.5 0)" d="M44 65v-6m0 0c-3-1-4-4-4-6 3 0 4 3 4 6Zm0 0c3-1 4-4 4-6-3 0-4 3-4 6Z" fill="var(--teal)" stroke="var(--teal)" stroke-width="1.2" stroke-linejoin="round"/><g font-family="Zilla Slab,Rockwell,serif" font-weight="700" font-size="31" letter-spacing="1" text-anchor="middle"><text x="61.2" y="129.2" fill="var(--teal)" opacity=".35">H.O.O.M</text><text x="60" y="128" fill="var(--accent)">H.O.O.M</text></g><text x="60" y="143" text-anchor="middle" font-family="Figtree,Arial,sans-serif" font-weight="700" font-size="6.6" letter-spacing="1.25" fill="var(--ink)">HOME &amp; OFFICE ORGANISER</text></svg></a>
-    <span>© 2026 H.O.O.M by Mymy, une activité de J'MTD · Fondée par Myriam Rovela · SIRET 802 877 779</span>
+    <span>© 2026 H.O.O.M by Mymy, une activité de J'MTD · Fondée par Myriam Rovela · SIRET 802 877 779 · Quartier Les Digues, 97215 Rivière-Salée</span>
     <a href="https://jmtd-site.vercel.app" target="_blank" rel="noopener">Toutes les prestations J'MTD</a>
   </div>
 </footer>
 
 <script>
-/* Étagère du héro : rangée au repos, en désordre sur demande */
-(function(){
-  var rows={
-    shelf1:[["c-ink",20,92],["c-ink",18,86],["c-teal",22,84],["c-teal",18,78],["c-teal",20,74],["c-mag",22,72],["c-mag",18,66],["c-sun",20,62],["c-sun",18,56]],
-    shelf2:[["c-teal box",58,48],["c-teal box",58,48],["c-mag box",58,48],["c-sun jar",30,54],["c-sun jar",30,54],["c-ink jar",30,54]],
-    shelf3:[["c-mag box",76,58],["c-ink box",76,58],["c-teal",20,80],["c-teal",20,74],["c-sun",18,68],["c-mag",18,62]]
-  };
-  var n=0;
-  Object.keys(rows).forEach(function(id){
-    var el=document.getElementById(id);
-    rows[id].forEach(function(it){
-      var d=document.createElement("div");
-      d.className="it "+it[0];
-      d.style.width=it[1]+"px"; d.style.height=it[2]+"px";
-      d.style.setProperty("--x",Math.round(Math.random()*56-28)+"px");
-      d.style.setProperty("--y",Math.round(Math.random()*16-4)+"px");
-      d.style.setProperty("--a",Math.round(Math.random()*90-45)+"deg");
-      d.style.setProperty("--d",(n++*0.035).toFixed(2)+"s");
-      el.appendChild(d);
-    });
-  });
-  var unit=document.getElementById("unit"),btn=document.getElementById("mess"),lab=document.getElementById("unit-label");
-  function set(messy){
-    unit.classList.toggle("messy",messy);
-    btn.setAttribute("aria-pressed",messy);
-    btn.textContent=messy?"Ranger":"Voir avant";
-    lab.textContent=messy?"Avant notre passage.":"Après notre passage.";
-  }
-  btn.addEventListener("click",function(){set(!unit.classList.contains("messy"));});
-  if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
-    unit.classList.add("messy");
-    setTimeout(function(){set(false);},650);
-  }
-})();
-
-/* Plan de la maison */
+/* Pièces de la maison : un accordéon, une seule pièce ouverte à la fois */
 (function(){
   var rooms=[
-    {id:"cuisine",n:"Cuisine",t:"La pièce où l'on gagne le plus de temps une fois rangée.",l:["Tri des placards et du garde-manger","Rangement par usage : préparer, cuire, servir","Plans de travail dégagés","Ustensiles du quotidien à portée de main"]},
-    {id:"salon",n:"Salon et séjour",t:"Une pièce à vivre où l'on reçoit sans stress.",l:["Tri des objets, livres et papiers qui traînent","Meubles de rangement réorganisés","Une place définie pour chaque usage","Coin des enfants facile à ranger"]},
-    {id:"sdb",n:"Salle de bain",t:"Peu de place, beaucoup de produits : tout se joue sur le tri.",l:["Tri des produits et du linge de toilette","Rangement par personne ou par usage","Surfaces dégagées, plus simples à nettoyer"]},
-    {id:"cellier",n:"Cellier",t:"Buanderie, cellier, débarras : les pièces qui débordent vite.",l:["Réserves regroupées et visibles","Coin linge organisé","Produits d'entretien rangés ensemble"]},
-    {id:"entree",n:"Entrée",t:"La première impression en arrivant chez vous.",l:["Chaussures triées et rangées","Vêtements d'extérieur organisés","Clés et courrier à leur place"]},
-    {id:"chambre",n:"Chambres et placards",t:"Des placards où l'on voit tout ce que l'on possède.",l:["Tri des vêtements par catégorie","Pliage et rangement à la verticale","Linge de maison regroupé","Chambres d'enfants : jouets accessibles"]},
-    {id:"bureau",n:"Bureau",t:"Les papiers de la maison, enfin classés.",l:["Tri du courrier et des documents","Classement simple à tenir","Archives rangées","Poste de travail dégagé"]},
-    {id:"garage",n:"Garage",t:"Retrouver la place de la voiture, et ses outils.",l:["Tri de ce qui s'est accumulé","Zones : outils, jardin, loisirs, saisonnier","Rangement en hauteur sur étagères","Sol dégagé"]},
-    {id:"dressing",n:"Dressing",t:"S'habiller vite, avec des vêtements que vous aimez porter.",l:["Tri pièce par pièce","Penderie organisée par type","Accessoires et chaussures visibles"]}
+    ["Cuisine","La pièce où l'on gagne le plus de temps une fois rangée.",["Tri des placards et du garde-manger","Rangement par usage : préparer, cuire, servir","Plans de travail dégagés"]],
+    ["Chambres et placards","Des placards où l'on voit tout ce que l'on possède.",["Tri des vêtements par catégorie","Pliage et rangement à la verticale","Chambres d'enfants : jouets accessibles"]],
+    ["Dressing","S'habiller vite, avec des vêtements que vous aimez porter.",["Tri pièce par pièce","Penderie organisée par type","Accessoires et chaussures visibles"]],
+    ["Garage","Retrouver la place de la voiture, et ses outils.",["Tri de ce qui s'est accumulé","Zones : outils, jardin, loisirs, saisonnier","Rangement en hauteur, sol dégagé"]],
+    ["Salon et séjour","Une pièce à vivre où l'on reçoit sans stress.",["Tri des objets, livres et papiers qui traînent","Meubles de rangement réorganisés","Coin des enfants facile à ranger"]],
+    ["Bureau et papiers","Les papiers de la maison, enfin classés.",["Tri du courrier et des documents","Classement simple à tenir","Poste de travail dégagé"]],
+    ["Salle de bain","Peu de place, beaucoup de produits : tout se joue sur le tri.",["Tri des produits et du linge de toilette","Rangement par personne ou par usage"]],
+    ["Entrée, cellier, buanderie","Les petits espaces qui débordent vite.",["Chaussures, clés et courrier à leur place","Réserves regroupées et visibles","Coin linge organisé"]]
   ];
-  var plan=document.getElementById("plan"),T=document.getElementById("room-title"),P=document.getElementById("room-text"),L=document.getElementById("room-list");
-  function show(r){
-    T.textContent=r.n; P.textContent=r.t; L.innerHTML="";
-    r.l.forEach(function(x){var li=document.createElement("li");li.textContent=x;L.appendChild(li);});
-    plan.querySelectorAll(".room").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.id===r.id);});
-  }
-  rooms.forEach(function(r){
-    var b=document.createElement("button");
-    b.type="button"; b.className="room"; b.dataset.id=r.id; b.style.gridArea=r.id; b.textContent=r.n;
-    b.addEventListener("click",function(){show(r);});
-    plan.appendChild(b);
+  var box=document.getElementById("rooms");
+  rooms.forEach(function(r,i){
+    var d=document.createElement("details");if(i===0)d.open=true;
+    var s=document.createElement("summary");s.textContent=r[0];d.appendChild(s);
+    var inn=document.createElement("div");inn.className="in";
+    var p=document.createElement("p");p.textContent=r[1];inn.appendChild(p);
+    var ul=document.createElement("ul");ul.className="ticks";
+    r[2].forEach(function(x){var li=document.createElement("li");li.textContent=x;ul.appendChild(li);});inn.appendChild(ul);
+    var a=document.createElement("a");a.className="more";a.href="#contact";a.dataset.need="Rangement à domicile";a.dataset.room=r[0];a.textContent="Faire ranger cette pièce";inn.appendChild(a);
+    d.appendChild(inn);box.appendChild(d);
+    d.addEventListener("toggle",function(){if(d.open)[].forEach.call(box.children,function(o){if(o!==d)o.open=false;});});
   });
-  show(rooms[0]);
 })();
 
 /* Demande : le message WhatsApp et l'e-mail se rédigent pendant la saisie */
@@ -655,39 +546,44 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-bet
   }
   document.getElementById("form").addEventListener("input",build);
   document.getElementById("form").addEventListener("submit",function(e){e.preventDefault();});
-  /* un bouton de prestation présélectionne le besoin dans le formulaire */
-  [].slice.call(document.querySelectorAll("[data-need]")).forEach(function(a){
-    a.addEventListener("click",function(){
-      var r=document.querySelector('input[name="need"][value="'+a.dataset.need+'"]');
-      if(r)r.checked=true;
-      if(a.id==="room-cta"&&!msg.value.trim())msg.value="Pièce : "+document.getElementById("room-title").textContent;
-      build();
-    });
+  document.addEventListener("click",function(e){
+    var a=e.target.closest&&e.target.closest("[data-need]");if(!a)return;
+    var r=document.querySelector('input[name="need"][value="'+a.dataset.need+'"]');if(r)r.checked=true;
+    if(a.dataset.room&&!msg.value.trim())msg.value="Pièce : "+a.dataset.room;
+    build();
   });
   build();
-  /* la barre d'action mobile s'efface quand le formulaire est à l'écran */
   var dock=document.getElementById("dock"),c=document.getElementById("contact");
   if("IntersectionObserver" in window)new IntersectionObserver(function(e){dock.classList.toggle("off",e[0].isIntersecting);}).observe(c);
 })();
 
-/* Défilement vivant : barre de progression, apparitions, menu actif, étiquettes, avant/après */
+/* Défilement : progression, apparitions douces, menu actif, curseurs avant/après */
 (function(){
   var root=document.documentElement,calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var header=document.querySelector("header"),steps=document.querySelector(".steps");
+  var header=document.querySelector("header");
   var links=[].slice.call(document.querySelectorAll("nav a")),secs=links.map(function(a){return document.querySelector(a.getAttribute("href"));});
-  var views=[].slice.call(document.querySelectorAll(".ba-view"));
-  var labels=document.querySelector("#labels .wrap");
+  var views=[].slice.call(document.querySelectorAll(".ba-view")),hero=document.getElementById("hero-ba");
+  function setP(v,p){v.style.setProperty("--p",p+"%");v.querySelector("input").value=p;}
   views.forEach(function(v){
     var r=v.querySelector("input");
-    function take(){v.dataset.manual="1";v.style.setProperty("--p",r.value+"%");}
-    r.addEventListener("input",take);r.addEventListener("pointerdown",function(){v.dataset.manual="1";});
+    r.addEventListener("input",function(){v.dataset.manual="1";v.style.setProperty("--p",r.value+"%");});
+    r.addEventListener("pointerdown",function(){v.dataset.manual="1";});
   });
-  if(!calm&&"IntersectionObserver" in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{rootMargin:"0px 0px -8% 0px"});
-    [].slice.call(document.querySelectorAll("main section:not(.hero) .head, .offer, .house > *, .stage-steps li, .steps li, .price, .ba, .cta-strip, .duo > *, .qs details, form")).forEach(function(el){
-      var i=[].indexOf.call(el.parentNode.children,el);
-      el.style.setProperty("--rd",(Math.min(i,5)*0.08)+"s");el.classList.add("rv");io.observe(el);
-    });
+  if(!calm){
+    /* le curseur du haut de page se dévoile une fois, à l'ouverture */
+    setP(hero,90);var t0=null;
+    setTimeout(function(){requestAnimationFrame(function go(t){
+      if(hero.dataset.manual)return;if(!t0)t0=t;
+      var k=Math.min(1,(t-t0)/1900),e=1-Math.pow(1-k,3);setP(hero,(90-e*50).toFixed(1));
+      if(k<1)requestAnimationFrame(go);
+    });},500);
+    if("IntersectionObserver" in window){
+      var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{rootMargin:"0px 0px -8% 0px"});
+      [].slice.call(document.querySelectorAll("main section:not(.hero) .head, .quote, .sign, .values li, .offer, .bas .ba, .after-cta, .acc, .steps li, .prices, .voice, form")).forEach(function(el){
+        var i=[].indexOf.call(el.parentNode.children,el);
+        el.style.setProperty("--rd",(Math.min(i,4)*0.09)+"s");el.classList.add("rv");io.observe(el);
+      });
+    }
   }
   function clamp(x){return Math.max(0,Math.min(1,x));}
   var tick=false;
@@ -699,14 +595,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-bet
     var cur=-1;secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<vh*0.4)cur=i;});
     links.forEach(function(a,i){a.classList.toggle("on",i===cur);});
     if(calm)return;
-    if(labels){var lb=labels.getBoundingClientRect();labels.style.setProperty("--m",clamp((lb.top-vh*0.5)/(vh*0.35)).toFixed(3));}
-    root.style.setProperty("--py",(-Math.min(y,700)*0.07).toFixed(1)+"px");
-    root.style.setProperty("--br",(-Math.min(y,500)*0.012).toFixed(2)+"deg");
-    if(steps){var b=steps.getBoundingClientRect();steps.style.setProperty("--fill",(clamp((vh*0.85-b.top)/(vh*0.5))*100).toFixed(1)+"%");}
+    root.style.setProperty("--br",(-8+Math.min(y,600)*0.03).toFixed(2)+"deg");
     views.forEach(function(v){
-      if(v.dataset.manual)return;
-      var b=v.getBoundingClientRect(),k=clamp((vh*0.9-b.top)/(vh*0.55)),pc=(92-k*66).toFixed(1);
-      v.style.setProperty("--p",pc+"%");v.querySelector("input").value=pc;
+      if(v===hero||v.dataset.manual)return;
+      var b=v.getBoundingClientRect(),k=clamp((vh*0.9-b.top)/(vh*0.55));
+      setP(v,(90-k*55).toFixed(1));
     });
   }
   function ask(){if(!tick){tick=true;requestAnimationFrame(frame);}}

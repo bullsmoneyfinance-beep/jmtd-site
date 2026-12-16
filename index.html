@@ -261,6 +261,17 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-bet
 .q-tip{background:var(--sun);border-radius:18px;padding:18px 20px;color:var(--ink)!important}
 .q-tip b{display:block;font:700 .74rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--teal);margin-bottom:6px}
 .q-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:6px}
+.q-mail{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 12px;align-items:end}
+.q-mail[hidden]{display:none}
+.q-mail .f{grid-column:1}
+.q-mail .btn{grid-column:2}
+.q-mail .trap{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.q-ok{grid-column:1/-1;display:flex;gap:10px;align-items:flex-start;font-size:.88rem;font-weight:400;color:var(--muted);cursor:pointer}
+.q-ok input{width:20px;height:20px;flex:none;margin:2px 0 0;accent-color:var(--teal);padding:0}
+.q-status{grid-column:1/-1;font-weight:600;font-size:.94rem;min-height:1.4em;color:var(--teal)!important}
+.q-status.err{color:#B3261E!important}
+.q-mail{background:var(--bg);box-shadow:none;border-radius:18px;padding:20px;margin-top:8px}
+@media (max-width:520px){.q-mail{grid-template-columns:minmax(0,1fr)}.q-mail .btn{grid-column:1;order:2}.q-ok{order:1}.q-status{order:3}}
 @media (max-width:900px){.quiz{padding:26px 20px;min-height:0}.q-opt:hover{transform:none}}
 @media (prefers-reduced-motion:reduce){.q-opt,.q-res{animation:none}.q-bar i{transition:none}}
 
@@ -907,7 +918,8 @@ h1 .ln > *{display:inline-block;animation:rise 1s cubic-bezier(.2,.85,.2,1) both
     t:{name:"Le Tourbillon",desc:"Le désordre vous déborde et l'accumulation vous pèse. Une remise à zéro complète, guidée pas à pas, est exactement ce dont vous avez besoin.",tip:"N'essayez pas en solo. Une prise en charge complète vous fera repartir sur de bonnes bases.",need:"Rangement à domicile",offer:"Le rangement à domicile, pris en charge de A à Z"},
     s:{name:"Le Sentimental",desc:"Vous vivez au milieu d'objets pleins d'histoire et d'affection. La méthode respecte ce lien et vous accompagne en douceur, pour que chaque objet gardé soit un choix.",tip:"Gardez les objets chargés de mémoire pour la fin. Commencez par le neutre, vêtements ou cuisine, pour vous échauffer.",need:"Rangement à domicile",offer:"Le rangement à domicile, accompagné par Mymy"}
   };
-  var box=document.getElementById("quiz-box"),step=0,ans=[],lock=false;
+  var box=document.getElementById("quiz-box"),step=0,ans=[],lock=false,mailReady=false,mailForm=null;
+  try{fetch("api/subscribe").then(function(x){return x.ok?x.json():{};}).then(function(j){mailReady=!!(j&&j.ready);if(mailForm)mailForm.hidden=!mailReady;}).catch(function(){});}catch(e){}
   function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
   function top(n){
     var d=el("div","q-top"),s=el("span",null,n<Q.length?"Question "+(n+1)+" / "+Q.length:"Votre profil"),b=el("span","q-bar"),i=el("i");
@@ -945,7 +957,34 @@ h1 .ln > *{display:inline-block;animation:rise 1s cubic-bezier(.2,.85,.2,1) both
     a.href="#contact";a.dataset.need=p.need;a.dataset.note="Profil rangement : "+p.name;act.appendChild(a);
     var again=el("button","q-back","Refaire le quiz");again.type="button";again.style.marginTop="0";
     again.addEventListener("click",function(){step=0;ans=[];ask();});act.appendChild(again);
-    r.appendChild(act);box.appendChild(r);
+    r.appendChild(act);
+    /* envoi du résultat par e-mail : affiché seulement si la collecte est configurée côté serveur */
+    var f=el("form","q-mail");f.noValidate=true;f.hidden=!mailReady;mailForm=f;
+    var fd=el("div","f"),lb=el("label",null,"Recevoir mon résultat par e-mail");lb.htmlFor="q-email";
+    var em=el("input");em.type="email";em.id="q-email";em.autocomplete="email";em.placeholder="vous@exemple.fr";fd.appendChild(lb);fd.appendChild(em);
+    var trap=el("input","trap");trap.type="text";trap.id="q-site";trap.tabIndex=-1;trap.autocomplete="off";trap.setAttribute("aria-hidden","true");
+    var send=el("button","btn btn-ghost btn-small","Envoyer");send.type="submit";
+    var ok=el("label","q-ok"),cb=el("input");cb.type="checkbox";cb.id="q-consent";ok.htmlFor="q-consent";
+    ok.appendChild(cb);ok.appendChild(el("span",null,"J'accepte de recevoir mon résultat et les conseils de H.O.O.M par e-mail. Désinscription possible à tout moment."));
+    var st=el("p","q-status");st.setAttribute("role","status");
+    f.appendChild(fd);f.appendChild(send);f.appendChild(trap);f.appendChild(ok);f.appendChild(st);
+    f.addEventListener("submit",function(ev){
+      ev.preventDefault();
+      function say(m,bad){st.textContent=m;st.classList.toggle("err",!!bad);}
+      var mail=em.value.trim();
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)){say("Indiquez une adresse e-mail valide, par exemple vous@exemple.fr.",true);em.focus();return;}
+      if(!cb.checked){say("Cochez la case pour accepter de recevoir l'e-mail.",true);cb.focus();return;}
+      send.disabled=true;say("Envoi en cours…");
+      fetch("api/subscribe",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({email:mail,profil:best,consent:true,site:trap.value})})
+        .then(function(x){return x.json().then(function(j){return {ok:x.ok,j:j};});})
+        .then(function(o){
+          if(!o.ok||!o.j.ok)throw new Error();
+          say(o.j.emailed?"C'est envoyé à "+mail+". Pensez à regarder vos indésirables.":"Votre adresse est bien enregistrée. Mymy vous écrira bientôt.");
+          em.disabled=cb.disabled=true;
+        })
+        .catch(function(){send.disabled=false;say("L'envoi n'a pas fonctionné. Réessayez, ou écrivez-nous sur WhatsApp au 06 96 40 67 43.",true);});
+    });
+    r.appendChild(f);box.appendChild(r);
   }
   ask();
 })();

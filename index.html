@@ -439,6 +439,15 @@ a,button,summary,label{touch-action:manipulation}
   footer .wrap{padding-top:26px;gap:10px 20px}
   .foot-logo{width:104px}
 }
+@media (max-width:374px){
+  .btn{white-space:nowrap}
+  .dock{gap:8px;padding-left:10px;padding-right:10px}
+  .dock .btn{font-size:.9rem;padding:12px 6px}
+  .hero .btn-main,.after-cta .btn,.remote .btn,.q-res .btn{font-size:.93rem;padding:14px 18px}
+  .wrap{padding:0 18px}
+  .scene-pin .wrap{gap:12px}
+  .scene-head h2{font-size:1.5rem}
+}
 @supports not (height:100svh){
   .scene-pin{height:calc(100vh - 74px)}
   .frame,.scene-cap{width:min(100%,calc((100vh - 74px - 240px) * 1.327))}

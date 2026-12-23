@@ -124,6 +124,36 @@ _Si oui, il faudra créer un compte Brevo et choisir l'adresse d'expédition._
 
 >
 
+## Conditions de vente et mentions légales
+
+### J'MTD facture-t-elle la TVA, ou est-elle en franchise de TVA ?
+
+_Pourquoi c'est important : cette mention est obligatoire dans les mentions légales et les conditions de vente._
+
+>
+
+### Quel est votre médiateur de la consommation ?
+
+_Pourquoi c'est important : tout professionnel qui vend à des particuliers doit en indiquer un._
+
+>
+
+### Quels moyens de paiement acceptez-vous, demandez-vous un acompte, et sous quel délai doit-on vous régler ?
+
+>
+
+### Combien de temps un devis reste-t-il valable ?
+
+>
+
+### Jusqu'à quand un client peut-il reporter ou annuler sans frais, et que facturez-vous au-delà ?
+
+>
+
+### Avez-vous une assurance responsabilité civile professionnelle, et auprès de quel assureur ?
+
+>
+
 ## Autre chose ?
 
 Y a-t-il une information que nous n'avons pas demandée et que nous devrions connaître ?

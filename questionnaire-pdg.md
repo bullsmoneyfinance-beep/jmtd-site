@@ -124,6 +124,32 @@ _Si oui, il faudra créer un compte Brevo et choisir l'adresse d'expédition._
 
 >
 
+## Page « Qui est Mymy ? »
+
+### « Mymy » est-il bien votre surnom, et acceptez-vous qu'il soit associé à votre nom complet sur le site ?
+
+>
+
+### En quelques phrases, quel est votre parcours et pourquoi vous êtes-vous lancée dans le rangement ?
+
+_Pourquoi c'est important : la page ne contient aujourd'hui que ce qui figure déjà sur le site J'MTD._
+
+>
+
+### Avez-vous suivi une formation ou une certification en rangement ou en home staging ?
+
+>
+
+### Depuis quand J'MTD existe-t-elle, et combien de foyers avez-vous accompagnés ?
+
+>
+
+### Pouvez-vous fournir une photo de vous pour cette page ?
+
+_Aujourd'hui, un simple « M » tient lieu de portrait._
+
+>
+
 ## Conditions de vente et mentions légales
 
 ### J'MTD facture-t-elle la TVA, ou est-elle en franchise de TVA ?

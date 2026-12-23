@@ -28,7 +28,9 @@ a{color:inherit;text-decoration-color:var(--accent);text-underline-offset:3px}
 .wrap{max-width:760px;margin:0 auto;padding:0 24px}
 header{border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:74px}
-.brand{text-decoration:none;display:flex;flex-direction:column;line-height:1}
+.brand{text-decoration:none;display:flex;align-items:center;gap:12px}
+.mark{height:42px;width:auto;flex:none}
+.bn{display:flex;flex-direction:column;line-height:1}
 .brand b{font:700 1.45rem/1 var(--slab);letter-spacing:.04em;color:var(--accent-text)}
 .brand small{font:700 .62rem/1.6 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--teal)}
 .back{font-weight:700;text-decoration:none;border-bottom:1.5px solid var(--ink);padding:8px 0 4px}
@@ -60,7 +62,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted);f
 <body>
 <header>
   <div class="wrap bar">
-    <a class="brand" href="index.html" aria-label="H.O.O.M by Mymy, retour à l'accueil"><b>H.O.O.M</b><small>by Mymy</small></a>
+    <a class="brand" href="index.html" aria-label="H.O.O.M by Mymy, retour à l'accueil"><svg class="mark" viewBox="0 0 124 100" role="img" aria-label="Logo H.O.O.M : une maison qui abrite une étagère rangée, à côté d'un bureau"><g fill="none" stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round"><path d="M3 93H121" stroke-width="3"/><path d="M52 47 86 13l34 34" stroke-width="6"/><path d="M60 45v48M112 45v48" stroke-width="4"/><path d="M68 42h36v51H68zM68 59h36M68 76h36M86 42v51" stroke-width="2.2"/><path d="M8 66h44M12 66v27M48 66v27M38 66v27M38 78h10" stroke-width="2.2"/><rect x="19" y="44" width="20" height="14" rx="1.5" stroke-width="2.2"/><path d="M29 58v8M24 66h10" stroke-width="2.2"/></g><rect x="71" y="48" width="12" height="10" rx="1.5" fill="var(--teal)"/><rect x="89" y="50" width="12" height="8" rx="1.5" fill="var(--accent)"/><rect x="71" y="66" width="12" height="9" rx="1.5" fill="var(--accent)"/><rect x="89" y="64" width="12" height="11" rx="1.5" fill="var(--teal)"/><rect x="71" y="81" width="12" height="11" rx="1.5" fill="var(--teal)"/><rect x="89" y="81" width="12" height="11" rx="1.5" fill="var(--accent)"/><path transform="translate(3.5 0)" d="M44 65v-6m0 0c-3-1-4-4-4-6 3 0 4 3 4 6Zm0 0c3-1 4-4 4-6-3 0-4 3-4 6Z" fill="var(--teal)" stroke="var(--teal)" stroke-width="1.2" stroke-linejoin="round"/></svg><span class="bn"><b>H.O.O.M</b><small>by Mymy</small></span></a>
     <a class="back" href="index.html">← Retour au site</a>
   </div>
 </header>

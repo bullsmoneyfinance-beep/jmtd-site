@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Coaching et aide au rangement en Martinique | H.O.O.M by Mymy</title>
-<meta name="claude:search" content="Site vitrine de H.O.O.M by Mymy (Home & Office Organiser), coaching et aide au rangement en Martinique : rangement à domicile, rangement de bureaux, home staging avant une vente, conseil ciblé et séance visio à distance. Le visiteur compare des photos avant/après avec un curseur, choisit sa situation, fait un quiz de cinq questions sur son profil de rangement, consulte les tarifs et prépare une demande de diagnostic par WhatsApp. Page claire et aérée, grands titres en serif, fonds pastel jaune, rose et turquoise, accent orange.">
+<meta name="claude:search" content="Site vitrine de H.O.O.M by Mymy (Home & Office Organiser), coaching et aide au rangement en Martinique : rangement à domicile, rangement de bureaux, home staging avant une vente, conseil ciblé et séance visio à distance. Le visiteur compare des illustrations avant/après avec un curseur, choisit sa situation, joue à trier dix objets dans trois bacs, fait un quiz sur son profil de rangement, touche sa commune sur une carte dessinée de la Martinique, estime son budget, consulte les tarifs et prépare une demande de diagnostic par WhatsApp. Page claire et aérée, grands titres en serif, fonds pastel jaune, rose et turquoise, accent orange.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="H.O.O.M by Mymy : coaching et aide au rangement en Martinique. Maison, bureaux, home staging, conseil. Diagnostic offert, sans engagement.">
 <meta property="og:type" content="website">
@@ -96,7 +96,7 @@ nav a:hover::after,nav a.on::after{transform:scaleX(1)}
 .ba{margin:0;display:flex;flex-direction:column;gap:14px}
 .ba-view{position:relative;aspect-ratio:1168/880;border-radius:var(--r);overflow:hidden;background:var(--line);box-shadow:0 30px 60px -30px rgba(28,42,46,.45);--p:50%}
 .hero .ba-view{aspect-ratio:1/1.02}
-.ba-view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ba-view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;display:block}
 .ba-before{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
 .ba-line{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:#fff;pointer-events:none}
 .ba-line::after{content:"‹ ›";position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:#fff;color:var(--ink);font:700 1.15rem/46px var(--sans);text-align:center;box-shadow:0 6px 18px rgba(28,42,46,.35)}
@@ -474,6 +474,64 @@ a,button,summary,label{touch-action:manipulation}
   .frame,.scene-cap{width:min(100%,calc((100vh - 74px - 240px) * 1.327))}
   @media (max-width:900px){.scene-pin{height:calc(100vh - 148px)}.frame,.scene-cap{width:min(100%,calc((100vh - 148px - 200px) * 1.327))}}
 }
+
+/* ---------- ce qui rend le site unique : jeu du tri, carte, calculateur ---------- */
+.quiz[hidden]{display:none}
+.play{display:flex;flex-direction:column;gap:14px;min-width:0}
+.tabs{display:inline-flex;align-self:flex-start;gap:4px;padding:5px;border-radius:999px;background:var(--paper);border:1px solid var(--line)}
+.tabs button{font:700 .93rem var(--sans);padding:11px 20px;border-radius:999px;border:0;background:transparent;color:var(--muted);cursor:pointer;transition:background .2s,color .2s}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+.g-card{align-self:center;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;padding:8px 0 4px;transition:transform .32s cubic-bezier(.5,0,.8,.4),opacity .32s}
+.g-card.go-0{transform:translate(-70%,110px) rotate(-18deg) scale(.3);opacity:0}
+.g-card.go-1{transform:translate(0,130px) scale(.3);opacity:0}
+.g-card.go-2{transform:translate(70%,110px) rotate(18deg) scale(.3);opacity:0}
+.g-card.in{animation:optin .4s cubic-bezier(.2,.8,.2,1) both}
+.g-ico{width:132px;height:132px;border-radius:50%;background:var(--sun);display:grid;place-items:center}
+.g-ico svg{width:74px;height:74px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.g-name{font-family:var(--serif);font-size:clamp(1.5rem,2.6vw,2rem);line-height:1.1;max-width:18ch;text-wrap:balance}
+.bins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:auto}
+.bin{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 6px 14px;border-radius:20px;border:1.5px solid var(--ink);font:700 1rem var(--sans);color:var(--ink);cursor:pointer;transition:transform .18s}
+.bin:nth-child(1){background:var(--aqua)}.bin:nth-child(2){background:var(--sun)}.bin:nth-child(3){background:var(--rose)}
+.bin:hover{transform:translateY(-3px)}
+.bin.bump{animation:bump .3s}
+@keyframes bump{40%{transform:scale(1.08)}}
+.bin b{font:400 1.7rem/1 var(--serif);font-variant-numeric:tabular-nums}
+.g-score{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%}
+.g-score div{border-radius:16px;padding:12px 8px;text-align:center;font-weight:700;font-size:.9rem}
+.g-score div:nth-child(1){background:var(--aqua)}.g-score div:nth-child(2){background:var(--sun)}.g-score div:nth-child(3){background:var(--rose)}
+.g-score b{display:block;font:400 2rem/1 var(--serif);font-variant-numeric:tabular-nums}
+.voice{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);padding:56px}
+.zone{flex-direction:row;align-items:center;gap:26px}
+.map{width:230px;height:auto;flex:none;overflow:visible}
+.isle{fill:var(--paper);stroke:var(--ink);stroke-width:4;stroke-linejoin:round}
+.dot{cursor:pointer}
+.dot .d{fill:var(--accent);stroke:var(--ink);stroke-width:3;transition:r .2s,fill .2s}
+.dot.on .d{r:15px;fill:var(--teal)}
+.zone-txt{display:flex;flex-direction:column;gap:10px;align-items:flex-start;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:600 .84rem var(--sans);padding:9px 13px;border-radius:999px;border:1.5px solid rgba(28,42,46,.3);background:rgba(255,255,255,.6);color:var(--ink);cursor:pointer;transition:background .15s,color .15s}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.calc{margin-top:22px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:34px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 48px;align-items:center}
+.calc h3{margin-bottom:14px}
+.calc-row{display:flex;align-items:center;gap:16px;margin-top:10px}
+.calc input[type=range]{flex:1;padding:0;border:0;background:transparent;accent-color:var(--accent);height:34px;touch-action:pan-y}
+.calc output{font:400 2rem/1 var(--serif);min-width:3.2ch;text-align:right;font-variant-numeric:tabular-nums}
+.calc-out{margin:0;display:flex;flex-direction:column}
+.calc-out div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line)}
+.calc-out dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+.calc-out .tot{border-bottom:0;padding-top:14px;align-items:baseline}
+.calc-out .tot dt{font-weight:700}
+.calc-out .tot dd{font:400 2.4rem/1 var(--serif);color:var(--accent-text)}
+.calc .fine{grid-column:1/-1}
+@media (max-width:900px){
+  .tabs{align-self:stretch}.tabs button{flex:1;padding:11px 8px}
+  .g-ico{width:104px;height:104px}.g-ico svg{width:58px;height:58px}
+  .voice{grid-template-columns:minmax(0,1fr);padding:28px 24px}
+  .zone{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+  .map{width:150px;align-self:center}
+  .calc{grid-template-columns:minmax(0,1fr);padding:22px;gap:16px}
+}
+@media (prefers-reduced-motion:reduce){.g-card,.bin,.dot .d{transition:none}.g-card.in,.bin.bump{animation:none}}
 </style>
 </head>
 <body>
@@ -493,7 +551,7 @@ a,button,summary,label{touch-action:manipulation}
       <ul>
         <li><a href="#prestations">Prestations</a></li>
         <li><a href="#avant-apres">Avant / Après</a></li>
-        <li><a href="#quiz">Quiz</a></li>
+        <li><a href="#quiz">Jeu &amp; quiz</a></li>
         <li><a href="#a-distance">À distance</a></li>
         <li><a href="#tarifs">Tarifs</a></li>
         <li><a href="mymy.html">Mymy</a></li>
@@ -505,7 +563,7 @@ a,button,summary,label{touch-action:manipulation}
   <div class="mnav" id="mnav">
     <a href="#prestations">Prestations</a>
     <a href="#avant-apres">Avant / Après</a>
-    <a href="#quiz">Quiz profil rangement</a>
+    <a href="#quiz">Jeu du tri et quiz</a>
     <a href="#a-distance">Séance visio</a>
     <a href="#tarifs">Tarifs</a>
     <a href="mymy.html">Qui est Mymy ?</a>
@@ -536,8 +594,8 @@ a,button,summary,label{touch-action:manipulation}
       <div class="sticker" aria-hidden="true"><svg class="lockup" viewBox="-12 -10 144 158" role="img" aria-label="Logo H.O.O.M, Home &amp; Office Organiser, by Mymy"><path id="arc-h" d="M-1.7 52.9A66 66 0 0 1 50.5 5" fill="none"/><text font-family="Zilla Slab,Rockwell,serif" font-weight="700" font-size="12.5" letter-spacing="2.2" fill="var(--teal)"><textPath href="#arc-h" startOffset="50%" text-anchor="middle">BY MYMY</textPath></text><g fill="none" stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round"><path d="M3 93H121" stroke-width="3"/><path d="M52 47 86 13l34 34" stroke-width="6"/><path d="M60 45v48M112 45v48" stroke-width="4"/><path d="M68 42h36v51H68zM68 59h36M68 76h36M86 42v51" stroke-width="2.2"/><path d="M8 66h44M12 66v27M48 66v27M38 66v27M38 78h10" stroke-width="2.2"/><rect x="19" y="44" width="20" height="14" rx="1.5" stroke-width="2.2"/><path d="M29 58v8M24 66h10" stroke-width="2.2"/></g><rect x="71" y="48" width="12" height="10" rx="1.5" fill="var(--teal)"/><rect x="89" y="50" width="12" height="8" rx="1.5" fill="var(--accent)"/><rect x="71" y="66" width="12" height="9" rx="1.5" fill="var(--accent)"/><rect x="89" y="64" width="12" height="11" rx="1.5" fill="var(--teal)"/><rect x="71" y="81" width="12" height="11" rx="1.5" fill="var(--teal)"/><rect x="89" y="81" width="12" height="11" rx="1.5" fill="var(--accent)"/><path transform="translate(3.5 0)" d="M44 65v-6m0 0c-3-1-4-4-4-6 3 0 4 3 4 6Zm0 0c3-1 4-4 4-6-3 0-4 3-4 6Z" fill="var(--teal)" stroke="var(--teal)" stroke-width="1.2" stroke-linejoin="round"/><g font-family="Zilla Slab,Rockwell,serif" font-weight="700" font-size="31" letter-spacing="1" text-anchor="middle"><text x="61.2" y="129.2" fill="var(--teal)" opacity=".35">H.O.O.M</text><text x="60" y="128" fill="var(--accent)">H.O.O.M</text></g><text x="60" y="143" text-anchor="middle" font-family="Manrope,Arial,sans-serif" font-weight="700" font-size="6.6" letter-spacing="1.25" fill="var(--ink)">HOME &amp; OFFICE ORGANISER</text></svg></div>
       <figure class="ba">
         <div class="ba-view" id="hero-ba">
-          <img src="photos/dressing-apres.jpg" width="1168" height="880" alt="Placard de chambre après rangement">
-          <img class="ba-before" src="photos/dressing-avant.jpg" width="1168" height="880" alt="Placard de chambre avant rangement">
+          <img src="illus/dressing-apres.svg" width="1168" height="880" alt="Placard de chambre après rangement">
+          <img class="ba-before" src="illus/dressing-avant.svg" width="1168" height="880" alt="Placard de chambre avant rangement">
           <span class="ba-tag l">Avant</span><span class="ba-tag r">Après</span><span class="ba-line"></span>
           <input type="range" id="ba-dressing" min="0" max="100" value="50" aria-label="Comparer avant et après : placard de chambre">
         </div>
@@ -607,14 +665,14 @@ a,button,summary,label{touch-action:manipulation}
         </div>
         <div class="frame">
           <div class="ba-view" data-cap="Cuisine et garde-manger">
-            <img src="photos/cuisine-apres.jpg" width="1168" height="880" alt="Cuisine et garde-manger après rangement">
-            <img class="ba-before" src="photos/cuisine-avant.jpg" width="1168" height="880" alt="Cuisine et garde-manger avant rangement">
+            <img src="illus/cuisine-apres.svg" width="1168" height="880" alt="Cuisine et garde-manger après rangement">
+            <img class="ba-before" src="illus/cuisine-avant.svg" width="1168" height="880" alt="Cuisine et garde-manger avant rangement">
             <span class="ba-tag l">Avant</span><span class="ba-tag r">Après</span><span class="ba-line"></span>
             <input type="range" id="ba-cuisine" min="0" max="100" value="50" aria-label="Comparer avant et après : Cuisine et garde-manger">
           </div>
           <div class="ba-view two off" data-cap="Bureau et papiers">
-            <img src="photos/bureau-apres.jpg" width="1168" height="880" alt="Bureau et papiers après rangement">
-            <img class="ba-before" src="photos/bureau-avant.jpg" width="1168" height="880" alt="Bureau et papiers avant rangement">
+            <img src="illus/bureau-apres.svg" width="1168" height="880" alt="Bureau et papiers après rangement">
+            <img class="ba-before" src="illus/bureau-avant.svg" width="1168" height="880" alt="Bureau et papiers avant rangement">
             <span class="ba-tag l">Avant</span><span class="ba-tag r">Après</span><span class="ba-line"></span>
             <input type="range" id="ba-bureau" min="0" max="100" value="50" aria-label="Comparer avant et après : Bureau et papiers">
           </div>
@@ -628,7 +686,6 @@ a,button,summary,label{touch-action:manipulation}
     <div class="after-cta">
       <p>Envie du même résultat chez vous ?</p>
       <a class="btn btn-main" href="#contact">Réserver mon diagnostic offert</a>
-      <span class="fine">Photos d'illustration.</span>
     </div>
   </div>
 </section>
@@ -636,11 +693,18 @@ a,button,summary,label{touch-action:manipulation}
 <section id="quiz" style="padding-top:0">
   <div class="wrap split">
     <div class="head">
-      <p class="kicker">Quiz · 5 questions</p>
-      <h2>Quel est votre <em>profil rangement ?</em></h2>
-      <p class="lead">En deux minutes, découvrez votre façon de ranger et le conseil de Mymy pour bien démarrer.</p>
+      <p class="kicker">Jeu et quiz</p>
+      <h2>Et vous, comment <em>triez-vous ?</em></h2>
+      <p class="lead">Dix objets à trier en quelques secondes, ou cinq questions pour connaître votre profil de rangement.</p>
     </div>
-    <div class="quiz" id="quiz-box" aria-live="polite"></div>
+    <div class="play">
+      <div class="tabs" role="tablist" aria-label="Jeu ou quiz">
+        <button type="button" role="tab" id="tab-jeu" aria-selected="true" aria-controls="jeu-box">Le jeu du tri</button>
+        <button type="button" role="tab" id="tab-quiz" aria-selected="false" aria-controls="quiz-box">Le quiz</button>
+      </div>
+      <div class="quiz" id="jeu-box" role="tabpanel" aria-labelledby="tab-jeu" aria-live="polite"></div>
+      <div class="quiz" id="quiz-box" role="tabpanel" aria-labelledby="tab-quiz" aria-live="polite" hidden></div>
+    </div>
   </div>
 </section>
 
@@ -730,6 +794,20 @@ a,button,summary,label{touch-action:manipulation}
         <a class="btn btn-ghost btn-small" href="#contact">Demander un devis</a>
       </article>
     </div>
+    <div class="calc" id="calc">
+      <div class="calc-in">
+        <h3>Estimez votre budget</h3>
+        <label for="calc-h">Nombre d'heures de rangement à domicile</label>
+        <div class="calc-row"><input type="range" id="calc-h" min="2" max="30" step="1" value="6"><output id="calc-hv" for="calc-h">6 h</output></div>
+      </div>
+      <dl class="calc-out">
+        <div><dt>Prestation</dt><dd id="c-p"></dd></div>
+        <div><dt>Déplacement</dt><dd>15 €</dd></div>
+        <div><dt>Crédit d'impôt estimé</dt><dd id="c-c"></dd></div>
+        <div class="tot"><dt>Reste à votre charge</dt><dd id="c-r"></dd></div>
+      </dl>
+      <p class="fine">Estimation indicative : 42 € de l'heure, déplacement compté une fois, crédit d'impôt de 50 % calculé sur la prestation. Seul votre devis fait foi.</p>
+    </div>
     <p class="note">H.O.O.M est une activité de J'MTD, société déclarée Services à la Personne (N° SAP802877779). Le crédit d'impôt de 50 % s'applique aux prestations réalisées au domicile des particuliers. Les prestations en locaux professionnels n'y ouvrent pas droit ; pour le home staging, l'éligibilité est précisée au devis.</p>
   </div>
 </section>
@@ -742,9 +820,14 @@ a,button,summary,label{touch-action:manipulation}
         <cite>Jean-Luc B., Rivière-Salée · client particulier</cite>
       </blockquote>
       <div class="zone">
-        <p class="kicker">Zone d'intervention</p>
-        <h3>Centre et Sud de la Martinique</h3>
-        <p>De Fort-de-France au Marin, autour de Rivière-Salée. Une autre commune ? Contactez-nous.</p>
+        <svg class="map" viewBox="0 0 431 528" aria-hidden="true"><path class="isle" d="M77.7 35.0C89.0 32.0 105.9 31.2 116.4 32.0C126.9 32.8 131.7 35.3 140.6 40.0C149.5 44.7 160.0 53.7 169.6 60.0C179.3 66.3 189.8 73.0 198.7 78.0C207.5 83.0 213.2 82.5 222.8 90.0C232.5 97.5 247.8 113.0 256.7 123.0C265.6 133.0 269.6 143.0 276.1 150.0C282.5 157.0 288.2 164.2 295.4 165.0C302.7 165.8 311.5 159.5 319.6 155.0C327.7 150.5 334.9 140.5 343.8 138.0C352.7 135.5 369.6 136.7 372.8 140.0C376.0 143.3 369.6 152.7 363.1 158.0C356.7 163.3 342.2 167.0 334.1 172.0C326.0 177.0 316.4 181.7 314.8 188.0C313.1 194.3 323.6 203.0 324.4 210.0C325.2 217.0 316.4 225.3 319.6 230.0C322.8 234.7 338.1 232.2 343.8 238.0C349.4 243.8 349.4 256.3 353.5 265.0C357.5 273.7 363.1 280.8 368.0 290.0C372.8 299.2 376.8 311.7 382.5 320.0C388.1 328.3 396.2 333.0 401.8 340.0C407.5 347.0 414.7 350.3 416.3 362.0C418.0 373.7 410.7 397.0 411.5 410.0C412.3 423.0 420.4 430.0 421.2 440.0C422.0 450.0 419.6 460.0 416.3 470.0C413.1 480.0 408.3 492.0 401.8 500.0C395.4 508.0 384.1 517.2 377.6 518.0C371.2 518.8 366.0 512.2 363.1 505.0C360.2 497.8 358.1 483.3 360.2 475.0C362.3 466.7 372.5 461.2 375.7 455.0C378.9 448.8 381.7 440.2 379.6 438.0C377.5 435.8 368.3 439.2 363.1 442.0C358.0 444.8 354.3 454.2 348.6 455.0C343.0 455.8 336.5 448.2 329.3 447.0C322.0 445.8 313.1 448.7 305.1 448.0C297.0 447.3 289.8 444.3 280.9 443.0C272.0 441.7 261.5 441.5 251.9 440.0C242.2 438.5 230.1 431.8 222.8 434.0C215.6 436.2 213.2 452.0 208.3 453.0C203.5 454.0 197.5 445.5 193.8 440.0C190.1 434.5 189.6 423.7 186.1 420.0C182.5 416.3 176.4 420.5 172.5 418.0C168.7 415.5 165.8 408.8 162.9 405.0C160.0 401.2 154.0 399.2 155.1 395.0C156.3 390.8 164.8 384.5 169.6 380.0C174.5 375.5 178.8 373.0 184.1 368.0C189.5 363.0 196.7 351.0 201.6 350.0C206.4 349.0 208.8 359.2 213.2 362.0C217.5 364.8 222.0 367.0 227.7 367.0C233.3 367.0 241.4 363.5 247.0 362.0C252.7 360.5 258.3 362.5 261.5 358.0C264.8 353.5 268.0 342.2 266.4 335.0C264.8 327.8 257.5 320.0 251.9 315.0C246.2 310.0 239.8 305.5 232.5 305.0C225.3 304.5 216.4 310.8 208.3 312.0C200.3 313.2 190.6 313.3 184.1 312.0C177.7 310.7 174.5 307.3 169.6 304.0C164.8 300.7 161.6 296.3 155.1 292.0C148.7 287.7 138.2 282.5 130.9 278.0C123.7 273.5 117.2 271.3 111.6 265.0C105.9 258.7 101.4 247.5 97.1 240.0C92.7 232.5 88.7 226.7 85.5 220.0C82.2 213.3 79.3 209.2 77.7 200.0C76.1 190.8 79.0 175.8 75.8 165.0C72.6 154.2 64.5 144.2 58.4 135.0C52.2 125.8 43.5 120.0 39.0 110.0C34.5 100.0 29.7 85.0 31.3 75.0C32.9 65.0 41.0 56.7 48.7 50.0C56.4 43.3 66.4 38.0 77.7 35.0Z"/><g class="dot" data-t="Rivière-Salée"><circle cx="280.9" cy="380.0" r="22" fill="transparent"/><circle class="d" cx="280.9" cy="380.0" r="8"/></g><g class="dot" data-t="Le Lamentin"><circle cx="251.9" cy="295.0" r="22" fill="transparent"/><circle class="d" cx="251.9" cy="295.0" r="8"/></g><g class="dot" data-t="Fort-de-France"><circle cx="184.1" cy="302.0" r="22" fill="transparent"/><circle class="d" cx="184.1" cy="302.0" r="8"/></g><g class="dot" data-t="Trois-Îlets"><circle cx="218.0" cy="372.0" r="22" fill="transparent"/><circle class="d" cx="218.0" cy="372.0" r="8"/></g><g class="dot" data-t="Le Diamant"><circle cx="222.8" cy="428.0" r="22" fill="transparent"/><circle class="d" cx="222.8" cy="428.0" r="8"/></g><g class="dot" data-t="Saint-Esprit"><circle cx="314.8" cy="350.0" r="22" fill="transparent"/><circle class="d" cx="314.8" cy="350.0" r="8"/></g><g class="dot" data-t="Sainte-Luce"><circle cx="324.4" cy="440.0" r="22" fill="transparent"/><circle class="d" cx="324.4" cy="440.0" r="8"/></g><g class="dot" data-t="Le Marin"><circle cx="375.7" cy="435.0" r="22" fill="transparent"/><circle class="d" cx="375.7" cy="435.0" r="8"/></g></svg>
+        <div class="zone-txt">
+          <p class="kicker">Zone d'intervention</p>
+          <h3 id="zone-name">Centre et Sud de la Martinique</h3>
+          <p id="zone-text" aria-live="polite">Touchez votre commune pour voir si Mymy s'y déplace.</p>
+          <div class="chips"><button type="button" class="chip" data-t="Rivière-Salée" aria-pressed="false">Rivière-Salée</button><button type="button" class="chip" data-t="Le Lamentin" aria-pressed="false">Le Lamentin</button><button type="button" class="chip" data-t="Fort-de-France" aria-pressed="false">Fort-de-France</button><button type="button" class="chip" data-t="Trois-Îlets" aria-pressed="false">Trois-Îlets</button><button type="button" class="chip" data-t="Le Diamant" aria-pressed="false">Le Diamant</button><button type="button" class="chip" data-t="Saint-Esprit" aria-pressed="false">Saint-Esprit</button><button type="button" class="chip" data-t="Sainte-Luce" aria-pressed="false">Sainte-Luce</button><button type="button" class="chip" data-t="Le Marin" aria-pressed="false">Le Marin</button></div>
+          <p class="fine">Carte schématique. Une autre commune ? Contactez-nous.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -903,7 +986,7 @@ a,button,summary,label{touch-action:manipulation}
     });},document.documentElement.classList.contains("seen")?250:1500);
     if("IntersectionObserver" in window){
       var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{rootMargin:"0px 0px -8% 0px"});
-      [].slice.call(document.querySelectorAll("main section:not(.hero) .head, .sign, .values li, .offer, .bas .ba, .after-cta, .acc, .quiz, .remote, .steps li, .prices, .voice, form")).forEach(function(el){
+      [].slice.call(document.querySelectorAll("main section:not(.hero) .head, .sign, .values li, .offer, .bas .ba, .after-cta, .acc, .play, .calc, .remote, .steps li, .prices, .voice, form")).forEach(function(el){
         var i=[].indexOf.call(el.parentNode.children,el);
         el.style.setProperty("--rd",(Math.min(i,4)*0.09)+"s");el.classList.add("rv");io.observe(el);
       });
@@ -1133,6 +1216,87 @@ a,button,summary,label{touch-action:manipulation}
     r.appendChild(f);box.appendChild(r);
   }
   ask();
+})();
+</script>
+
+<script>
+/* Jeu du tri : dix objets, trois bacs, aucun mauvais choix */
+(function(){
+  var O=[
+    ["Un pull pas porté depuis deux ans","M16 10l-8 6 4 8 4-3v18h16V21l4 3 4-8-8-6-4 3h-8z"],
+    ["La boîte de votre ancien téléphone","M8 16l16-7 16 7v18l-16 7-16-7zM8 16l16 7 16-7M24 23v18"],
+    ["Un cadeau qui ne vous plaît pas","M8 20h32v20H8zM6 14h36v6H6zM24 14v26M24 14c-8-10-14 0-6 0M24 14c8-10 14 0 6 0"],
+    ["Des câbles dont vous ignorez l'usage","M10 12v6a6 6 0 0012 0v-2a6 6 0 0112 0v14a6 6 0 01-12 0M7 6h6v6H7zM19 36h6v6h-6z"],
+    ["Les dessins d'école des enfants","M10 6h22l6 6v30H10zM18 22a4 4 0 108 0 4 4 0 00-8 0M14 36l8-8 6 6 4-3 4 5"],
+    ["Un livre lu et adoré","M8 10c6-3 11-3 16 0v30c-5-3-10-3-16 0zM40 10c-6-3-11-3-16 0v30c5-3 10-3 16 0z"],
+    ["Des médicaments périmés","M16 8h16v6H16zM14 14h20v28H14zM20 26h8M24 22v8"],
+    ["Un vêtement « pour quand j'aurai minci »","M14 6h20l2 36h-9l-3-24-3 24h-9z"],
+    ["Des factures de 2012","M12 6h24v36l-4-3-4 3-4-3-4 3-4-3-4 3zM18 16h12M18 22h12M18 28h8"],
+    ["Le service à thé de votre grand-mère","M10 18h22v8a11 11 0 01-22 0zM32 20h4a4 4 0 010 8h-4M8 40h28M18 8v5M24 6v7"]
+  ];
+  var B=["Garder","Donner","Jeter"],box=document.getElementById("jeu-box"),i=0,n=[0,0,0],t0=0,busy=false;
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+  function top(k){var d=el("div","q-top"),s=el("span",null,k<O.length?"Objet "+(k+1)+" / "+O.length:"Votre façon de trier"),b=el("span","q-bar"),x=el("i");b.appendChild(x);d.appendChild(s);d.appendChild(b);x.style.setProperty("--q",k/O.length);return d;}
+  function show(){
+    busy=false;box.textContent="";box.appendChild(top(i));
+    var c=el("div","g-card in"),ic=el("div","g-ico");
+    ic.innerHTML='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="'+O[i][1]+'"/></svg>';
+    c.appendChild(ic);c.appendChild(el("p","g-name",O[i][0]));box.appendChild(c);
+    var bins=el("div","bins");
+    B.forEach(function(name,k){
+      var b=el("button","bin");b.type="button";b.appendChild(el("span",null,name));b.appendChild(el("b",null,n[k]));
+      b.setAttribute("aria-label",name+" cet objet. Déjà "+n[k]+" dans ce bac.");
+      b.addEventListener("click",function(){
+        if(busy)return;busy=true;if(!t0)t0=Date.now();n[k]++;b.lastChild.textContent=n[k];b.classList.add("bump");
+        c.classList.remove("in");c.classList.add("go-"+k);
+        setTimeout(function(){i++;i<O.length?show():done();},matchMedia("(prefers-reduced-motion: reduce)").matches?0:330);
+      });
+      bins.appendChild(b);
+    });
+    box.appendChild(bins);
+  }
+  function done(){
+    var s=Math.max(1,Math.round((Date.now()-t0)/1000)),p;
+    if(n[0]>=6)p=["Le Gardien","Vous gardez beaucoup : chaque objet a une histoire, ou pourrait servir un jour. Le risque, c'est de manquer de place pour ce qui compte vraiment.","Pour chaque objet, une seule question : est-ce que je m'en sers, ou est-ce qu'il me fait plaisir aujourd'hui ?"];
+    else if(n[0]<=3)p=["Le Tranchant","Vous décidez vite et vous vous séparez des choses sans regret. Attention seulement à ne pas jeter ce qu'il faudra racheter.","Avant de jeter, pensez au don : ce qui ne vous sert plus peut servir à quelqu'un d'autre."];
+    else p=["L'Équilibré","Vous faites la part des choses entre ce qui sert, ce qui compte et ce qui encombre. Il vous manque surtout une place fixe pour chaque objet gardé.","Rangez par catégorie plutôt que par pièce : vous verrez d'un coup tout ce que vous possédez."];
+    box.textContent="";box.appendChild(top(O.length));
+    var r=el("div","q-res");
+    r.appendChild(el("p","kicker","Dix objets triés en "+s+" s"));r.appendChild(el("p","q-name",p[0]));
+    var sc=el("div","g-score");B.forEach(function(name,k){var d=el("div");d.appendChild(el("b",null,n[k]));d.appendChild(document.createTextNode(["gardés","donnés","jetés"][k]));sc.appendChild(d);});r.appendChild(sc);
+    r.appendChild(el("p",null,p[1]));
+    var tip=el("p","q-tip");tip.appendChild(el("b",null,"Le conseil de Mymy"));tip.appendChild(document.createTextNode(p[2]));r.appendChild(tip);
+    r.appendChild(el("p",null,"Bon à savoir : les médicaments périmés se rapportent en pharmacie."));
+    var act=el("div","q-actions"),a=el("a","btn btn-main","Réserver mon diagnostic offert");
+    a.href="#contact";a.dataset.need="Rangement à domicile";a.dataset.note="Jeu du tri : "+n[0]+" gardés, "+n[1]+" donnés, "+n[2]+" jetés ("+p[0]+")";act.appendChild(a);
+    var again=el("button","q-back","Rejouer");again.type="button";again.style.marginTop="0";
+    again.addEventListener("click",function(){i=0;n=[0,0,0];t0=0;show();});act.appendChild(again);
+    r.appendChild(act);box.appendChild(r);
+  }
+  show();
+
+  /* onglets jeu / quiz */
+  var tabs=[document.getElementById("tab-jeu"),document.getElementById("tab-quiz")],panes=[box,document.getElementById("quiz-box")];
+  tabs.forEach(function(tb,k){
+    tb.addEventListener("click",function(){tabs.forEach(function(o,j){o.setAttribute("aria-selected",j===k);panes[j].hidden=j!==k;});});
+    tb.addEventListener("keydown",function(e){if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var o=tabs[1-k];o.focus();o.click();}});
+  });
+
+  /* carte : toucher une commune */
+  var name=document.getElementById("zone-name"),txt=document.getElementById("zone-text");
+  function pick(town){
+    [].forEach.call(document.querySelectorAll(".dot"),function(d){d.classList.toggle("on",d.dataset.t===town);});
+    [].forEach.call(document.querySelectorAll(".chip"),function(c){c.setAttribute("aria-pressed",c.dataset.t===town);});
+    name.textContent=town;
+    txt.textContent=town==="Rivière-Salée"?"C'est ici que H.O.O.M est installée : Mymy est chez vous en un rien de temps.":"Oui, Mymy se déplace chez vous, à domicile comme dans vos bureaux.";
+  }
+  [].forEach.call(document.querySelectorAll(".dot, .chip"),function(e){e.addEventListener("click",function(){pick(e.dataset.t);});});
+
+  /* calculateur de budget */
+  var h=document.getElementById("calc-h"),hv=document.getElementById("calc-hv");
+  function eur(x){return (Math.round(x*100)/100).toLocaleString("fr-FR",{minimumFractionDigits:x%1?2:0})+"\u00a0€";}
+  function calc(){var v=+h.value,p=v*42;hv.textContent=v+"\u00a0h";document.getElementById("c-p").textContent=eur(p);document.getElementById("c-c").textContent="−\u00a0"+eur(p/2);document.getElementById("c-r").textContent=eur(p/2+15);}
+  h.addEventListener("input",calc);calc();
 })();
 </script>
 </body>

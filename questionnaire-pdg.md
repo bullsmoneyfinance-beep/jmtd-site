@@ -86,6 +86,22 @@ _Aujourd'hui : Le Minimaliste vers le conseil, les trois autres vers le rangemen
 
 >
 
+## Jeu du tri, carte et calculateur
+
+### Les trois profils du jeu (« Le Gardien », « L'Équilibré », « Le Tranchant ») et leurs conseils vous conviennent-ils ?
+
+_Pourquoi c'est important : ces textes sont présentés comme « le conseil de Mymy », alors qu'ils ont été rédigés pour vous._
+
+>
+
+### Dans le calculateur, les 15 € de déplacement sont comptés une seule fois et le crédit d'impôt est calculé sur la prestation seule. Est-ce correct ?
+
+>
+
+### La carte indique que vous vous déplacez « à domicile comme dans vos bureaux » dans les huit communes. Est-ce exact pour toutes ?
+
+>
+
 ## Photos et image
 
 ### Avez-vous de vraies photos avant/après de vos chantiers ?
